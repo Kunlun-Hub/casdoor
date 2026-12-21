@@ -11,7 +11,7 @@ import {Loading} from "@/components/common/Loading";
 import {useAccount} from "@/hooks/use-account";
 import * as ApplicationBackend from "@/backend/ApplicationBackend";
 import * as IntegrationBackend from "@/backend/IntegrationBackend";
-import {IntegrationLogo, getMarketplaceSiteUrl, fillVariables, getIntegrationTypeLabel, getLocalized, getActionKind, parseBundle, renderInlineText, getActionText} from "@/lib/integration";
+import {IntegrationLogo, getMarketplaceSiteUrl, fillVariables, getIntegrationTypeLabel, getLocalized, getLocalizedGuide, getActionKind, parseBundle, renderInlineText, getActionText} from "@/lib/integration";
 import * as Setting from "@/lib/setting";
 
 /** An installed integration: what it created, and the rest of the setup with this Casdoor's own values filled in. */
@@ -57,7 +57,7 @@ export default function IntegrationEditPage() {
 
   const bundle = parseBundle(integration.bundle);
   const files = bundle?.files ?? {};
-  const guide = files["guide.json"];
+  const guide = getLocalizedGuide(integration.integrationId, files["guide.json"]);
   const values: Record<string, string> = {
     ...(integration.variables ?? {}),
     clientId: application?.clientId ?? "",

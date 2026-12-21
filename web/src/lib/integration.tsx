@@ -1,5 +1,6 @@
 import * as React from "react";
 import i18next from "i18next";
+import {GUIDE_ZH} from "@/lib/integration-guide-zh";
 
 /** The public Marketplace site, where every integration has a page with its full guide: Chinese pages on the .cn host, English ones on the .com host. */
 export function getMarketplaceSiteUrl(): string {
@@ -33,6 +34,39 @@ export function getLocalized(text: Record<string, string> | string | undefined |
   }
   const language = i18next.language?.split("-")[0];
   return text[i18next.language] ?? text[language] ?? text.en ?? Object.values(text)[0] ?? "";
+}
+
+/**
+ * A bundle guide with Chinese translations overlaid when the UI is Chinese.
+ * Bundle fields may be plain strings or language maps; the local GUIDE_ZH
+ * overlay wins over both, untranslated fields keep the bundle text.
+ */
+export function getLocalizedGuide(integrationId: string, guide: any): any {
+  if (!guide) {
+    return guide;
+  }
+  const zh = i18next.language?.startsWith("zh") ? GUIDE_ZH[integrationId] : undefined;
+  return {
+    ...guide,
+    headline: zh?.headline ?? getLocalized(guide.headline),
+    summary: zh?.summary ?? getLocalized(guide.summary),
+    steps: (guide.steps ?? []).map((step: any, index: number) => ({
+      ...step,
+      title: zh?.steps?.[index]?.title ?? getLocalized(step.title),
+      text: zh?.steps?.[index]?.text ?? getLocalized(step.text),
+      fields: step.fields?.map((field: any) => ({...field, label: getLocalized(field.label), value: getLocalized(field.value)})),
+    })),
+    tips: (guide.tips ?? []).map((tip: any, index: number) => zh?.tips?.[index] ?? getLocalized(tip)),
+    sources: (guide.sources ?? []).map((source: any, index: number) => ({...source, label: zh?.sources?.[index] ?? getLocalized(source.label)})),
+  };
+}
+
+/** Marketplace description with the local Chinese overlay applied. */
+export function getLocalizedDescription(integrationId: string, description: Record<string, string> | string | undefined | null): string {
+  if (i18next.language?.startsWith("zh") && GUIDE_ZH[integrationId]?.description) {
+    return GUIDE_ZH[integrationId].description as string;
+  }
+  return getLocalized(description);
 }
 
 export function fillVariables(text: string, values: Record<string, string>): string {
