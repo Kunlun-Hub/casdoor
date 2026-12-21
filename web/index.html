@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- routers/static_filter.go rewrites this exact URL to the organization's own
-         favicon, so the first paint is already branded; keep it byte-identical -->
+    <!-- routers/branding.go rewrites this exact URL to the organization's own
+         favicon, so the first paint is already branded; keep it byte-identical.
+         The container image ships the WSSO favicon at this path as the default. -->
     <link rel="icon" href="/img/favicon.png" />
     <link rel="apple-touch-icon" href="/img/favicon.png" />
     <link rel="manifest" href="/site/casdoor/manifest.json" />

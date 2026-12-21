@@ -60,6 +60,9 @@ COPY --from=STATIC --chown=$USER:$USER /static/img ./web/build/img
 # WSSO branding: override the default Casdoor logo with our own
 COPY --chown=$USER:$USER ./web/branding/wsso-logo_1185x256.png ./web/build/img/wsso-logo_1185x256.png
 COPY --chown=$USER:$USER ./web/branding/wsso-logo_1185x256_dark.png ./web/build/img/wsso-logo_1185x256_dark.png
+COPY --chown=$USER:$USER ./web/branding/wsso-favicon.png ./web/build/img/wsso-favicon.png
+COPY --chown=$USER:$USER ./web/branding/wsso-favicon.png ./web/build/img/favicon.png
+COPY --chown=$USER:$USER ./web/branding/wsso-favicon.ico ./web/build/img/casbin/favicon.ico
 COPY --from=STATIC --chown=$USER:$USER /static/flag-icons ./web/build/flag-icons
 COPY --from=STATIC --chown=$USER:$USER /static/casdoor ./web/build/casdoor
 COPY --from=STATIC --chown=$USER:$USER /static/site/casdoor ./web/build/site/casdoor
@@ -92,6 +95,9 @@ COPY --from=STATIC /static/img ./web/build/img
 # WSSO branding: override the default Casdoor logo with our own
 COPY ./web/branding/wsso-logo_1185x256.png ./web/build/img/wsso-logo_1185x256.png
 COPY ./web/branding/wsso-logo_1185x256_dark.png ./web/build/img/wsso-logo_1185x256_dark.png
+COPY ./web/branding/wsso-favicon.png ./web/build/img/wsso-favicon.png
+COPY ./web/branding/wsso-favicon.png ./web/build/img/favicon.png
+COPY ./web/branding/wsso-favicon.ico ./web/build/img/casbin/favicon.ico
 COPY --from=STATIC /static/flag-icons ./web/build/flag-icons
 COPY --from=STATIC /static/casdoor ./web/build/casdoor
 COPY --from=STATIC /static/site/casdoor ./web/build/site/casdoor
