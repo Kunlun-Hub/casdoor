@@ -400,11 +400,11 @@ export function AuthLayout({
           className={footerClassName}
           dangerouslySetInnerHTML={{__html: getSafeHtml(footerHtml, trusted)}}
         />
-      ) : (
+      ) : Conf.CustomFooter !== null ? (
         <footer id="footer" className={footerClassName}>
           <PoweredBy dark={darkBackdrop} />
         </footer>
-      )}
+      ) : null}
 
       {preview ? null : <ThemeShowcaseBar />}
     </div>

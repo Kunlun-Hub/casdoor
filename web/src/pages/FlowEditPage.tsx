@@ -355,7 +355,7 @@ export default function FlowEditPage() {
               onPick={(template) => {
                 update("trigger", template.trigger);
                 update("steps", template.steps());
-                if (!ctx.record.displayName || ctx.record.displayName.startsWith("New Flow")) {
+                if (!ctx.record.displayName || (ctx.record.displayName.startsWith("New Flow") || ctx.record.displayName.startsWith(i18next.t("general:New Flow")))) {
                   update("displayName", i18next.t(template.nameKey));
                 }
               }}

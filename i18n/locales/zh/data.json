@@ -321,7 +321,9 @@
     "The token is not a step-up token": "这不是二次验证凭证",
     "The user has no recovery codes": "用户没有恢复码",
     "The user has not enabled the MFA type: %s": "用户没有开启 %s 方式的多因素认证",
-    "This code has already been used, please wait for the next one": "这个验证码已经用过了，请等下一个"
+    "This code has already been used, please wait for the next one": "这个验证码已经用过了，请等下一个",
+    "Invalid multi-factor authentication type": "无效的多因素认证类型",
+    "totp is not enabled": "TOTP 未启用"
   },
   "organization": {
     "Only admin can modify the %s.": "仅允许管理员可以修改%s",

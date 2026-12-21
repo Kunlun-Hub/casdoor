@@ -455,13 +455,13 @@ function StepCard({
           <span className="mr-1 flex items-center gap-1.5 text-xs text-muted-foreground">
             <Switch disabled={disabled} checked={!step.disabled} onCheckedChange={(v) => onChange({...step, disabled: !v})} />
           </span>
-          <Button type="button" variant="ghost" size="iconSm" disabled={disabled || index === 0} onClick={() => onMove(-1)} aria-label="Up">
+          <Button type="button" variant="ghost" size="iconSm" disabled={disabled || index === 0} onClick={() => onMove(-1)} aria-label={i18next.t("general:Up")}>
             <ArrowUp />
           </Button>
-          <Button type="button" variant="ghost" size="iconSm" disabled={disabled || index === count - 1} onClick={() => onMove(1)} aria-label="Down">
+          <Button type="button" variant="ghost" size="iconSm" disabled={disabled || index === count - 1} onClick={() => onMove(1)} aria-label={i18next.t("general:Down")}>
             <ArrowDown />
           </Button>
-          <Button type="button" variant="ghost" size="iconSm" disabled={disabled} onClick={onRemove} aria-label="Delete">
+          <Button type="button" variant="ghost" size="iconSm" disabled={disabled} onClick={onRemove} aria-label={i18next.t("general:Delete")}>
             <Trash2 />
           </Button>
         </div>

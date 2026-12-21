@@ -1,5 +1,6 @@
 import * as React from "react";
 import * as Cookie from "cookie";
+import * as Conf from "@/Conf";
 import {Outlet} from "react-router-dom";
 import {SidebarInset, SidebarProvider} from "@/components/ui/sidebar";
 import {EnableMfaNotification} from "@/components/auth/EnableMfaNotification";
@@ -114,14 +115,14 @@ export function AppLayout() {
           className="shrink-0 border-t bg-background py-3 text-center text-xs text-muted-foreground"
           dangerouslySetInnerHTML={{__html: getSafeHtml(footerHtml, false)}}
         />
-      ) : (
+      ) : Conf.CustomFooter !== null ? (
         <footer
           id="footer"
           className="shrink-0 border-t bg-background py-3 text-center text-xs text-muted-foreground"
         >
           <PoweredBy />
         </footer>
-      )}
+      ) : null}
     </div>
   );
 }
