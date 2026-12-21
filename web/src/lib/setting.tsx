@@ -2303,9 +2303,8 @@ export function getUserCommonFields() {
 }
 
 export function getDefaultFooterContent() {
-  // the height is inline rather than an attribute: this HTML is injected into the
-  // page, where Tailwind's preflight would otherwise reset it to `height: auto`
-  return `Powered by <a target="_blank" href="https://casdoor.org" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Casdoor" src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png"/></a>`;
+  // no default branding footer; deployments set their own footerHtml if wanted
+  return getEmptyFooterContent();
 }
 
 export function getEmptyFooterContent() {
