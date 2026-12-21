@@ -82,6 +82,27 @@ export function buildBreadcrumbItems(pathname: string): Crumb[] | null {
   }
 
   const home: Crumb = {label: i18next.t("general:Home"), to: "/"};
+  // There is no "/mfa" list route, so never link the mfa trail to it.
+  if (rootSegment === "mfa") {
+    if (pathSegments[1] === "setup") {
+      return [
+        home,
+        {label: i18next.t("account:My Account"), to: "/account"},
+        {label: i18next.t("mfa:Multi-factor authentication")},
+      ];
+    }
+    if (pathSegments.length === 1) {
+      return [home, {label: i18next.t(listLabelKey)}];
+    }
+    const lastSegment = pathSegments[pathSegments.length - 1];
+    const lastLabelKey = RESOURCE_LABELS[lastSegment];
+    return [
+      home,
+      {label: i18next.t(listLabelKey)},
+      {label: lastLabelKey ? i18next.t(lastLabelKey) : lastSegment},
+    ];
+  }
+
   if (pathSegments.length === 1) {
     return [home, {label: i18next.t(listLabelKey)}];
   }

@@ -44,7 +44,7 @@ import {ThirdPartyLogins} from "@/components/user/OAuthWidget";
 import {AccountItemRow, AccountItemsProvider} from "@/components/user/AccountItemRow";
 import {DisableMfaButton} from "@/components/user/DisableMfaButton";
 import {EnableMfaButton} from "@/components/user/EnableMfaButton";
-import {TotpMfaType} from "@/components/auth/mfa/constants";
+import {EmailMfaType, PushMfaType, RadiusMfaType, SmsMfaType, TotpMfaType} from "@/components/auth/mfa/constants";
 import {MfaItemsTable} from "@/components/auth/mfa/MfaItemsTable";
 import {isAccountItemVisible} from "@/lib/account-items";
 import {PasswordModal} from "@/components/user/PasswordModal";
@@ -81,6 +81,19 @@ const ADDRESS_TAGS = [
   {value: "Work", labelKey: "user:Work"},
   {value: "Other", labelKey: "user:Other"},
 ];
+
+const MFA_TYPE_LABEL_KEYS: Record<string, string> = {
+  [SmsMfaType]: "mfa:Use SMS",
+  [EmailMfaType]: "mfa:Use Email",
+  [TotpMfaType]: "mfa:Use Authenticator App",
+  [RadiusMfaType]: "mfa:Use Radius",
+  [PushMfaType]: "mfa:Use Push Notification",
+};
+
+function getMfaTypeLabel(mfaType: string) {
+  const key = MFA_TYPE_LABEL_KEYS[mfaType];
+  return key ? i18next.t(key) : mfaType;
+}
 
 export default function UserEditPage({self}: {self?: boolean} = {}) {
   const params = useParams();
@@ -1108,7 +1121,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
             ) : (
               visibleMfaItems.map((item: any) => (
                 <div key={item.mfaType} className="flex flex-wrap items-center gap-2 p-3">
-                  <span className="text-sm font-medium">{item.mfaType}</span>
+                  <span className="text-sm font-medium">{getMfaTypeLabel(item.mfaType)}</span>
                   {item.secret ? (
                     <span className="truncate text-xs text-muted-foreground">{item.secret}</span>
                   ) : null}

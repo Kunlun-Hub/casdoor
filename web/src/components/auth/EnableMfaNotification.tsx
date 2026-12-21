@@ -6,6 +6,7 @@ import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button";
 import {useAccount} from "@/hooks/use-account";
 import * as Setting from "@/lib/setting";
+import {EmailMfaType, PushMfaType, RadiusMfaType, SmsMfaType, TotpMfaType} from "@/components/auth/mfa/constants";
 
 /**
  * antd's `notification.open` auto-closed after 4.5s. These toasts carry buttons
@@ -17,11 +18,24 @@ const NOTIFICATION_DURATION = 12000;
 const REQUIRED_TOAST_ID = "enable-mfa-required";
 const PROMPTED_TOAST_ID = "enable-mfa-prompted";
 
+const MFA_TYPE_LABEL_KEYS: Record<string, string> = {
+  [SmsMfaType]: "mfa:Use SMS",
+  [EmailMfaType]: "mfa:Use Email",
+  [TotpMfaType]: "mfa:Use Authenticator App",
+  [RadiusMfaType]: "mfa:Use Radius",
+  [PushMfaType]: "mfa:Use Push Notification",
+};
+
+function getMfaTypeLabel(mfaType: string) {
+  const key = MFA_TYPE_LABEL_KEYS[mfaType];
+  return key ? i18next.t(key) : mfaType;
+}
+
 function MfaTypeTags({mfaTypes}: {mfaTypes: string[]}) {
   return (
     <div className="mt-2 flex flex-wrap gap-1">
       {mfaTypes.map((item) => (
-        <Badge key={item} variant="warning">{item}</Badge>
+        <Badge key={item} variant="warning">{getMfaTypeLabel(item)}</Badge>
       ))}
     </div>
   );
