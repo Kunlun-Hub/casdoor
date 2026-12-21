@@ -308,7 +308,7 @@ func CreateProductForPlan(plan *Plan) *Product {
 		DisplayName: fmt.Sprintf("Product for Plan %v/%v/%v", plan.Name, plan.DisplayName, plan.Period),
 		CreatedTime: plan.CreatedTime,
 
-		Image:       fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetConfigString("staticBaseUrl")),
+		Image:       fmt.Sprintf("%s/img/wsso-logo_1185x256.png", conf.GetConfigString("staticBaseUrl")),
 		Detail:      fmt.Sprintf("This product was auto created for plan %v(%v), subscription period is %v", plan.Name, plan.DisplayName, plan.Period),
 		Description: plan.Description,
 		Tag:         "auto_created_product_for_plan",

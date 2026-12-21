@@ -19,7 +19,7 @@ export const TourObj: Record<string, TourStep[]> = {
     {
       title: "Welcome to casdoor",
       description: "You can learn more about the use of CasDoor at https://casdoor.org/.",
-      coverUrl: `${Setting.StaticBaseUrl}/img/casdoor-logo_1185x256.png`,
+      coverUrl: `${Setting.StaticBaseUrl}/img/wsso-logo_1185x256.png`,
     },
     {
       title: "Statistic cards",
