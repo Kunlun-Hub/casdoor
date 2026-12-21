@@ -31,6 +31,7 @@ import (
 const webManifestPath = "/manifest.webmanifest"
 
 var (
+	reTitle           = regexp.MustCompile(`<title>[^<]*</title>`)
 	reDescriptionMeta = regexp.MustCompile(`<meta name="description" content="[^"]*"\s*/?>`)
 	reManifestLink    = regexp.MustCompile(`<link rel="manifest" href="[^"]*"\s*/?>`)
 )
@@ -47,7 +48,7 @@ func addBrandingToHtml(content string, organizationThemeCookie *OrganizationThem
 		content = strings.ReplaceAll(content, "/img/favicon.png", favicon)
 	}
 	if title != "" {
-		content = strings.ReplaceAll(content, "<title>Casdoor</title>", fmt.Sprintf("<title>%s</title>", title))
+		content = reTitle.ReplaceAllLiteralString(content, fmt.Sprintf("<title>%s</title>", title))
 	}
 	if description != "" {
 		content = reDescriptionMeta.ReplaceAllLiteralString(content, fmt.Sprintf(`<meta name="description" content="%s" />`, description))
