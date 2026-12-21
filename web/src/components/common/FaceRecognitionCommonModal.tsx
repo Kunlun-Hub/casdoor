@@ -155,7 +155,7 @@ export function FaceRecognitionCommonModal({visible, onOk, onCancel}: FaceRecogn
         </DialogHeader>
         <Progress value={percent} />
         <div className="relative mb-12 mt-5 flex justify-center">
-          <video ref={videoRef} muted playsInline className="h-[220px] w-[220px] rounded-full object-cover" />
+          <video ref={videoRef} muted playsInline className="h-[220px] w-[220px] rounded-full object-cover -scale-x-100" />
           <FaceRing percent={percent} />
         </div>
         <DialogFooter>

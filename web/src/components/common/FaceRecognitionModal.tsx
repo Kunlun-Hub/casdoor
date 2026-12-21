@@ -240,7 +240,7 @@ export function FaceRecognitionModal({visible, withImage, captureImage, onOk, on
                   muted
                   playsInline
                   onPlay={handleStreamVideo}
-                  className="h-[220px] w-[220px] rounded-full object-cover"
+                  className="h-[220px] w-[220px] rounded-full object-cover -scale-x-100"
                 />
                 <FaceRing percent={percent} />
               </>
