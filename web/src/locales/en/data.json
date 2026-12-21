@@ -1374,7 +1374,42 @@
     "remove": "remove",
     "Please select country/region": "Please select country/region",
     "Something went wrong": "Something went wrong",
-    "Reload": "Reload"
+    "Reload": "Reload",
+    "Toggle Sidebar": "Toggle Sidebar",
+    "View source on GitHub": "View source on GitHub",
+    "Breadcrumb": "Breadcrumb",
+    "Increase": "Increase",
+    "Decrease": "Decrease",
+    "Previous page": "Previous page",
+    "Next page": "Next page",
+    "New Agent": "New Agent",
+    "New Application": "New Application",
+    "New Cert": "New Cert",
+    "New Coupon": "New Coupon",
+    "New Enforcer": "New Enforcer",
+    "New Flow": "New Flow",
+    "New Form": "New Form",
+    "New Group": "New Group",
+    "New Invitation": "New Invitation",
+    "New Key": "New Key",
+    "New Migration": "New Migration",
+    "New Model": "New Model",
+    "New Order": "New Order",
+    "New Payment": "New Payment",
+    "New Permission": "New Permission",
+    "New Plan": "New Plan",
+    "New Pricing": "New Pricing",
+    "New Product": "New Product",
+    "New Provider": "New Provider",
+    "New RADIUS Client": "New RADIUS Client",
+    "New Role": "New Role",
+    "New SSF Receiver": "New SSF Receiver",
+    "New SSF Stream": "New SSF Stream",
+    "New Server": "New Server",
+    "New Site": "New Site",
+    "New Subscription": "New Subscription",
+    "New Ticket": "New Ticket",
+    "New User": "New User"
   },
   "group": {
     "Edit Group": "Edit Group",
@@ -1679,7 +1714,8 @@
     "sign up now": "sign up now",
     "username or Email": "username or Email",
     "username or phone": "username or phone",
-    "username, Email or phone": "username, Email or phone"
+    "username, Email or phone": "username, Email or phone",
+    "Code": "Code"
   },
   "mfa": {
     "A confirmation card has been sent to your phone, please approve the sign-in there": "A confirmation card has been sent to your phone, please approve the sign-in there",
@@ -2495,7 +2531,8 @@
     "is in": "is in",
     "is not in": "is not in",
     "or": "or",
-    "regex match": "regex match"
+    "regex match": "regex match",
+    "Input IP Addresses": "Input IP Addresses"
   },
   "server": {
     "Accept change": "Accept change",

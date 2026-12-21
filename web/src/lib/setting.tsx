@@ -2318,11 +2318,11 @@ export function getEmptyFooterContent() {
 
 export function getDefaultHtmlEmailContent() {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verification Code Email</title>
+<title>验证码邮件</title>
 <style>
     body { font-family: Arial, sans-serif; }
     .email-container { width: 600px; margin: 0 auto; }
@@ -2335,24 +2335,24 @@ export function getDefaultHtmlEmailContent() {
 <body>
 <div class="email-container">
   <div class="header">
-        <h3>Casbin Organization</h3>
+        
         <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Casdoor Logo" width="300">
     </div>
-    <p><strong>%{user.friendlyName}</strong>, here is your verification code</p>
-    <p>Use this code for your transaction. It's valid for 10 minutes</p>
+    <p><strong>%{user.friendlyName}</strong>，您的验证码如下</p>
+    <p>请使用此验证码完成操作，10 分钟内有效</p>
     <div class="code">
         %s
     </div>
     <reset-link>
       <div class="link">
-         Or click this <a href="%link">link</a> to reset
+         或点击此<a href="%link">链接</a>重置
       </div>
     </reset-link>
-    <p>Thanks</p>
-    <p>Casbin Team</p>
+    <p>谢谢</p>
+    
     <hr>
     <div class="footer">
-        <p>Casdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
+        
     </div>
 </div>
 </body>
@@ -2361,11 +2361,11 @@ export function getDefaultHtmlEmailContent() {
 
 export function getDefaultInvitationHtmlEmailContent() {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Invitation Code Email</title>
+<title>邀请码邮件</title>
 <style>
     body { font-family: Arial, sans-serif; }
     .email-container { width: 600px; margin: 0 auto; }
@@ -2378,23 +2378,23 @@ export function getDefaultInvitationHtmlEmailContent() {
 <body>
 <div class="email-container">
   <div class="header">
-        <h3>Casbin Organization</h3>
+        
         <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Casdoor Logo" width="300">
     </div>
-    <p>You have been invited into Casdoor</p>
+    <p>您已被邀请加入</p>
     <div class="code">
         %code
     </div>
     <reset-link>
       <div class="link">
-         Or click this <a href="%link">link</a> to signup
+         或点击此<a href="%link">链接</a>注册
       </div>
     </reset-link>
-    <p>Thanks</p>
-    <p>Casbin Team</p>
+    <p>谢谢</p>
+    
     <hr>
     <div class="footer">
-        <p>Casdoor is a brand operated by Casbin organization. For more info please refer to <a href="https://casdoor.org">https://casdoor.org</a></p>
+        
     </div>
 </div>
 </body>

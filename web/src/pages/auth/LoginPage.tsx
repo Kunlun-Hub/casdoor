@@ -127,8 +127,8 @@ function getSigninMethods(application: any, type: string) {
       return;
     }
     let label = signinMethod.name === signinMethod.displayName ? getSigninMethodLabel(value) : signinMethod.displayName;
-    if (signinMethods.length >= 4 && label === "Verification code") {
-      label = "Code";
+    if (signinMethods.length >= 4 && label === i18next.t("login:Verification code")) {
+      label = i18next.t("login:Code");
     }
     methods.push({value, label});
   });

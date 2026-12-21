@@ -161,14 +161,14 @@ func VerifyMfaPasscode(user *User, mfaProps *MfaProps, passcode string, lang str
 	mfaProps.User = user
 	mfaUtil := GetMfaUtil(mfaProps.MfaType, mfaProps)
 	if mfaUtil == nil {
-		return errors.New("Invalid multi-factor authentication type")
+		return errors.New(i18n.Translate(lang, "mfa:Invalid multi-factor authentication type"))
 	}
 	return mfaUtil.Verify(passcode, lang)
 }
 
 func verifyTotpPasscodeOnce(user *User, totpSecret string, passcode string, lang string) error {
 	if totpSecret == "" {
-		return errors.New("totp is not enabled")
+		return errors.New(i18n.Translate(lang, "mfa:totp is not enabled"))
 	}
 
 	secret, period, digits := parseTotpSecret(totpSecret)

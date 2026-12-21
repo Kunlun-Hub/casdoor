@@ -29,7 +29,7 @@ export function newFlow(organizationName: string) {
     owner: organizationName,
     name: `flow_${randomName}`,
     createdTime: new Date().toISOString(),
-    displayName: `New Flow - ${randomName}`,
+    displayName: `${i18next.t("general:New Flow")} - ${randomName}`,
     description: "",
     trigger: "pre-signin",
     applications: [],

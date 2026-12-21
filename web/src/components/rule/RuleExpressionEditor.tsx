@@ -159,7 +159,7 @@ function IpRuleTable({rows, onChange}: {rows: Rows; onChange: OnChange}) {
             return (
               <MultiSelect
                 creatable
-                placeholder="Input IP Addresses"
+                placeholder={i18next.t("rule:Input IP Addresses")}
                 value={values}
                 onChange={(next) => patch({value: next.map((item) => item.trim()).join(",")})}
                 options={values.map((item) => ({value: item, label: item}))}

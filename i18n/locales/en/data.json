@@ -321,7 +321,9 @@
     "The token is not a step-up token": "The token is not a step-up token",
     "The user has no recovery codes": "The user has no recovery codes",
     "The user has not enabled the MFA type: %s": "The user has not enabled the MFA type: %s",
-    "This code has already been used, please wait for the next one": "This code has already been used, please wait for the next one"
+    "This code has already been used, please wait for the next one": "This code has already been used, please wait for the next one",
+    "Invalid multi-factor authentication type": "Invalid multi-factor authentication type",
+    "totp is not enabled": "totp is not enabled"
   },
   "organization": {
     "Only admin can modify the %s.": "Only admin can modify the %s.",

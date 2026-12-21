@@ -658,7 +658,7 @@ export function DataTable<T = any>({
             <Button
               variant="ghost"
               size="iconSm"
-              aria-label="Previous page"
+              aria-label={i18next.t("general:Previous page")}
               disabled={query.page <= 1 || loading}
               onClick={() => onQueryChange({page: query.page - 1})}
             >
@@ -670,7 +670,7 @@ export function DataTable<T = any>({
             <Button
               variant="ghost"
               size="iconSm"
-              aria-label="Next page"
+              aria-label={i18next.t("general:Next page")}
               disabled={query.page >= pageCount || loading}
               onClick={() => onQueryChange({page: query.page + 1})}
             >
