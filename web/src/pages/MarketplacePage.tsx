@@ -16,7 +16,7 @@ import {useAccount} from "@/hooks/use-account";
 import {useRequestOrganization} from "@/hooks/use-organization";
 import * as ApplicationBackend from "@/backend/ApplicationBackend";
 import * as IntegrationBackend from "@/backend/IntegrationBackend";
-import {IntegrationLogo, IntegrationTypes, ThemePreviewMessage, applyTheme, getActionKind, getIntegrationTypeLabel, getMarketplaceSiteUrl, getLocalized, getActionText} from "@/lib/integration";
+import {IntegrationLogo, IntegrationTypes, ThemePreviewMessage, applyTheme, getActionKind, getIntegrationTypeLabel, getMarketplaceSiteUrl, getLocalized, getLocalizedDescription, getActionText} from "@/lib/integration";
 import * as Setting from "@/lib/setting";
 import {getEditionText} from "@/components/common/EditionNotice";
 
@@ -122,7 +122,7 @@ export default function MarketplacePage() {
         if (!filter) {
           return true;
         }
-        const text = [item.id, getLocalized(item.name), getLocalized(item.description), ...(item.tags ?? []), ...(item.categories ?? [])].join(" ");
+        const text = [item.id, getLocalized(item.name), getLocalizedDescription(item.id, item.description), ...(item.tags ?? []), ...(item.categories ?? [])].join(" ");
         return text.toLowerCase().includes(filter);
       });
   }, [index, type, search, editionFilter]);
@@ -217,7 +217,7 @@ export default function MarketplacePage() {
                       </div>
                     </div>
                   </div>
-                  <p className="line-clamp-3 flex-1 text-sm text-muted-foreground">{getLocalized(item.description)}</p>
+                  <p className="line-clamp-3 flex-1 text-sm text-muted-foreground">{getLocalizedDescription(item.id, item.description)}</p>
                   {item.tags?.length ? (
                     <div className="flex flex-wrap gap-1">
                       {item.tags.map((tag: string) => <Badge key={tag} variant="outline" className="font-normal">{tag}</Badge>)}
@@ -443,7 +443,7 @@ function InstallDialog({item, organizationName, installed, onClose}: {
           </div>
         </DialogHeader>
 
-        <p className="text-sm text-muted-foreground">{getLocalized(item.description)}</p>
+        <p className="text-sm text-muted-foreground">{getLocalizedDescription(item.id, item.description)}</p>
         <p className="text-sm">{getInstallSummary(item.type, itemName, actionKind)}</p>
         {item.local ? <p className="text-sm text-warning">{i18next.t("integration:Install from file warning")}</p> : null}
 
