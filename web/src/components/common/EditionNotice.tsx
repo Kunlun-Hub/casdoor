@@ -64,7 +64,7 @@ export function getEditionText(edition: string) {
   return i18next.t("system:Community edition");
 }
 
-/** Tells the administrators of the console that the configured license is invalid or has expired, so the paid features are off. */
+/** Tells the administrators of the console that the configured license is invalid or has expired, so the features that need a license are off. */
 export function LicenseBanner() {
   const info = useLicenseInfo();
   if (!info?.error && info?.upgradeOrder) {

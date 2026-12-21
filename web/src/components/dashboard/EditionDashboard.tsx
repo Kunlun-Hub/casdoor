@@ -222,7 +222,7 @@ function formatExpiry(license: any) {
   return i18next.t("home:Valid until %s").replace("%s", Setting.getFormattedDate(license.expireTime));
 }
 
-/** Opens the page that lists the paid features, with the tour through them. */
+/** Opens the page that lists the features that need a license, with the tour through them. */
 function EditionsLink({className}: {className?: string}) {
   return (
     <Link to="/editions" className={cn("inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline", className)}>

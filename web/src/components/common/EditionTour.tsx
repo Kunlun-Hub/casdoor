@@ -135,7 +135,7 @@ function findTarget(feature: EditionFeature): {element: Element | null; final: b
 }
 
 /**
- * The tour of the commercial and enterprise features, started from the editions page: each step opens the
+ * The tour of the features that need a commercial or enterprise license, started from the editions page: each step opens the
  * page the feature is on, switches to its tab and points at its setting, across pages and reloads.
  * The page stays usable under the tour, so the setting can be tried right away.
  */

@@ -206,7 +206,7 @@ function EditionSection({edition, current, highlighted}: {edition: PaidEdition; 
   );
 }
 
-/** What the commercial and enterprise editions add, where each feature is in the console, and a tour through them. */
+/** The features that need a commercial or enterprise license, where each is in the console, and a tour through them. */
 export default function EditionsPage() {
   const current = useEdition();
   const location = useLocation();
