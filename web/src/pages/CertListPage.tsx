@@ -49,7 +49,7 @@ export default function CertListPage() {
                 if (res.status === "error") {
                   Setting.showMessage("error", `Failed to refresh domain expire: ${res.msg}`);
                 } else {
-                  Setting.showMessage("success", "Domain expire refreshed successfully");
+                  Setting.showMessage("success", i18next.t("cert:Domain expire refreshed successfully"));
                   refresh();
                 }
               })

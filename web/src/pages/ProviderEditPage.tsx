@@ -1380,7 +1380,7 @@ export default function ProviderEditPage() {
         <Input type="number" value={provider.port ?? 0} onChange={(e) => updateProviderField("port", e.target.value)} />
       </FormRow>
       <FormRow label={i18next.t("provider:Client secret")} tooltip={i18next.t("provider:RADIUS Shared Secret - Tooltip")}>
-        <Input value={provider.clientSecret ?? ""} placeholder="Shared secret" onChange={(e) => updateProviderField("clientSecret", e.target.value)} />
+        <Input value={provider.clientSecret ?? ""} placeholder={i18next.t("provider:Shared secret")} onChange={(e) => updateProviderField("clientSecret", e.target.value)} />
       </FormRow>
       <FormRow label={i18next.t("provider:Require Message-Authenticator")} tooltip={i18next.t("provider:Require Message-Authenticator - Tooltip")}>
         <Switch checked={!!provider.requireMessageAuthenticator} onCheckedChange={(v) => updateProviderField("requireMessageAuthenticator", v)} />

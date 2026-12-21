@@ -431,7 +431,8 @@
     "With errors": "With errors",
     "You are unexpected to see this prompt page": "You are unexpected to see this prompt page",
     "You have not enabled any multi-factor authentication this application accepts, please set it up on your account page first": "You have not enabled any multi-factor authentication this application accepts, please set it up on your account page first",
-    "the proof token expires in {seconds} seconds and can be redeemed once": "the proof token expires in {seconds} seconds and can be redeemed once"
+    "the proof token expires in {seconds} seconds and can be redeemed once": "the proof token expires in {seconds} seconds and can be redeemed once",
+    "Select or input scope": "Select or input scope"
   },
   "cert": {
     "%s users": "%s users",
@@ -506,7 +507,8 @@
     "The signing method does not match the key of the cert, tokens cannot be signed": "The signing method does not match the key of the cert, tokens cannot be signed",
     "Token signing": "Token signing",
     "Unknown algorithm": "Unknown algorithm",
-    "the old key stays in the JWKS as": "the old key stays in the JWKS as"
+    "the old key stays in the JWKS as": "the old key stays in the JWKS as",
+    "Domain expire refreshed successfully": "Domain expire refreshed successfully"
   },
   "code": {
     "Code you received": "Code you received",
@@ -1369,7 +1371,10 @@
     "You can only select one physical group": "You can only select one physical group",
     "You must select a picture first": "You must select a picture first",
     "empty": "empty",
-    "remove": "remove"
+    "remove": "remove",
+    "Please select country/region": "Please select country/region",
+    "Something went wrong": "Something went wrong",
+    "Reload": "Reload"
   },
   "group": {
     "Edit Group": "Edit Group",
@@ -1595,7 +1600,8 @@
     "The Auto Sync option will sync all users to specify organization": "The Auto Sync option will sync all users to specify organization",
     "User property name": "User property name",
     "synced": "synced",
-    "unsynced": "unsynced"
+    "unsynced": "unsynced",
+    "Please confirm to sync selected users": "Please confirm to sync selected users"
   },
   "login": {
     "A sign-in link and a code have been sent to your email. Open the link in this browser, or enter the code below": "A sign-in link and a code have been sent to your email. Open the link in this browser, or enter the code below",
@@ -2202,7 +2208,8 @@
     "This product is currently not purchasable (No options available)": "This product is currently not purchasable (No options available)",
     "Total Price": "Total Price",
     "View Product": "View Product",
-    "WeChat Pay": "WeChat Pay"
+    "WeChat Pay": "WeChat Pay",
+    "Successfully invoiced": "Successfully invoiced"
   },
   "provider": {
     "Action - Tooltip": "The action installed from the Marketplace whose code this provider runs",
@@ -2428,7 +2435,8 @@
     "UserInfo URL": "UserInfo URL",
     "UserInfo URL - Tooltip": "Custom OAuth UserInfo URL",
     "Web": "Web",
-    "admin (Shared)": "admin (Shared)"
+    "admin (Shared)": "admin (Shared)",
+    "Shared secret": "Shared secret"
   },
   "radiusClient": {
     "Bound organization": "Bound organization",
@@ -2995,7 +3003,9 @@
     "Create an organization instead": "Create an organization instead",
     "Allow adding global administrators?": "Allow adding global administrators?",
     "This turns on \"Has privilege consent\" for the built-in organization. Every user you add to built-in will be able to manage this whole Casdoor.": "This turns on \"Has privilege consent\" for the built-in organization. Every user you add to built-in will be able to manage this whole Casdoor.",
-    "Allow adding users to built-in": "Allow adding users to built-in"
+    "Allow adding users to built-in": "Allow adding users to built-in",
+    "Successfully added webauthn credentials": "Successfully added webauthn credentials",
+    "Unlinked successfully": "Unlinked successfully"
   },
   "verification": {
     "Is used": "Is used",

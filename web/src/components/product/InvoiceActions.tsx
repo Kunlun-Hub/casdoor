@@ -62,7 +62,7 @@ export function InvoiceActions({payment, isAdd, onIssued}: {payment: any; isAdd:
     PaymentBackend.invoicePayment(payment.owner, payment.name)
       .then((res: any) => {
         if (res.status === "ok") {
-          Setting.showMessage("success", "Successfully invoiced");
+          Setting.showMessage("success", i18next.t("product:Successfully invoiced"));
           Setting.openLinkSafe(res.data);
           onIssued();
         } else {

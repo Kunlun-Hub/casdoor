@@ -268,7 +268,7 @@ export function ApplicationOidcOauthTab({application, updateField}: ApplicationT
                     <Input
                       value={row.scope ?? ""}
                       list={`custom-scope-options-${index}`}
-                      placeholder="Select or input scope"
+                      placeholder={i18next.t("application:Select or input scope")}
                       aria-invalid={!(row.scope ?? "").trim()}
                       onChange={(e) => {
                         const picked = available.find((item) => item.scope === e.target.value);
