@@ -83,7 +83,7 @@ export const EditionFeatures: EditionFeature[] = [
     stop: {path: "/crypto-inventory"}},
   {id: "abac", edition: "Commercial", category: "edition:Keys and access control", name: "edition:Attribute-based access control", description: "edition:Attribute-based access control - Description",
     stop: {object: "model", label: "model:Model text"}},
-  {id: "syncers", edition: "Commercial", category: "edition:Keys and access control", name: "edition:More syncers", description: "edition:More syncers - Description",
+  {id: "syncers", edition: "Commercial", category: "edition:Keys and access control", name: "edition:Keycloak syncer", description: "edition:Keycloak syncer - Description",
     stop: {path: "/syncers"}},
   {id: "trusted-organization", edition: "Commercial", category: "edition:Keys and access control", name: "edition:Trusted organizations", description: "edition:Trusted organizations - Description",
     stop: org("advanced", "provider:Advanced", "organization:Trusted organization")},

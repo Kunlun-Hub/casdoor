@@ -654,8 +654,8 @@
     "Masking in the console - Description": "管理员看到的手机号、邮箱、身份证号是脱敏的，查看原值会留下记录。",
     "Mobile one-click login": "手机号一键登录",
     "Mobile one-click login - Description": "App 通过运营商本机号码校验直接登录，不用短信验证码。",
-    "More syncers": "更多同步器",
-    "More syncers - Description": "可以配置多个同步器，并支持从 Keycloak 同步用户。",
+    "Keycloak syncer": "Keycloak 同步器",
+    "Keycloak syncer - Description": "从已有的 Keycloak 数据库同步用户。",
     "New location and device alerts": "异地和新设备登录提醒",
     "New location and device alerts - Description": "账号在新地点或新设备登录时给用户发邮件。",
     "Next": "下一步",
@@ -2754,8 +2754,7 @@
     "Table columns - Tooltip": "参与数据同步的表格列，不参与同步的列不需要添加",
     "Test Connection": "测试连接",
     "Test DB Connection": "测试数据库连接",
-    "Username (optional)": "用户名（可选）",
-    "The community edition can have only one syncer": "社区版只能有一个同步器"
+    "Username (optional)": "用户名（可选）"
   },
   "system": {
     "API Latency": "API延迟",

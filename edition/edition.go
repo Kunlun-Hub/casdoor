@@ -45,7 +45,6 @@ const (
 	FeatureIdJag            = "ID-JAG"
 	FeatureMcpGateway       = "MCP gateway"
 	FeatureKeycloakSyncer   = "Keycloak syncer"
-	FeatureMultipleSyncers  = "More than one syncer"
 	FeatureSecurityPolicy   = "Security policy"
 	FeatureKeyRotation      = "Signing key rotation"
 	FeaturePushMfa          = "Push notification MFA"

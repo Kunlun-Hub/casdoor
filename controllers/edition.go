@@ -70,8 +70,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:MCP gateway")
 	case edition.FeatureKeycloakSyncer:
 		return c.T("edition:Keycloak syncer")
-	case edition.FeatureMultipleSyncers:
-		return c.T("edition:More than one syncer")
 	case edition.FeatureSecurityPolicy:
 		return c.T("edition:Security policy")
 	case edition.FeatureKeyRotation:

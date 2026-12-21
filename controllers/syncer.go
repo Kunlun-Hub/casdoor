@@ -119,7 +119,7 @@ func (c *ApiController) UpdateSyncer() {
 		return
 	}
 
-	if err = object.CheckSyncerEdition(&syncer, false); err != nil {
+	if err = object.CheckSyncerEdition(&syncer); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
@@ -150,7 +150,7 @@ func (c *ApiController) AddSyncer() {
 		return
 	}
 
-	if err = object.CheckSyncerEdition(&syncer, true); err != nil {
+	if err = object.CheckSyncerEdition(&syncer); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}

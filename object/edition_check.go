@@ -138,22 +138,13 @@ func CheckCertEdition(cert *Cert) error {
 	return nil
 }
 
-// CheckSyncerEdition is checked when a syncer is saved, isNew when it is added
-func CheckSyncerEdition(syncer *Syncer, isNew bool) error {
+// CheckSyncerEdition is checked when a syncer is saved
+func CheckSyncerEdition(syncer *Syncer) error {
 	if syncer == nil || edition.Has(edition.Commercial) {
 		return nil
 	}
 	if syncer.Type == "Keycloak" {
 		return edition.Require(edition.Commercial, edition.FeatureKeycloakSyncer)
-	}
-	if isNew {
-		count, err := GetSyncerCount("", "", "", "")
-		if err != nil {
-			return err
-		}
-		if count >= 1 {
-			return edition.Require(edition.Commercial, edition.FeatureMultipleSyncers)
-		}
 	}
 	return nil
 }
