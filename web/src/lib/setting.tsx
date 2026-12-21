@@ -281,9 +281,9 @@ export function getAlgorithmNames(themeData) {
 
 export function getLogo(themes) {
   if (themes.includes("dark")) {
-    return `${StaticBaseUrl}/img/casdoor-logo_1185x256_dark.png`;
+    return `${StaticBaseUrl}/img/wsso-logo_1185x256_dark.png`;
   } else {
-    return `${StaticBaseUrl}/img/casdoor-logo_1185x256.png`;
+    return `${StaticBaseUrl}/img/wsso-logo_1185x256.png`;
   }
 }
 
@@ -293,7 +293,7 @@ export function getLogo(themes) {
  * a dark sidebar — but it has a `_dark` twin, which `getLogo` returns.
  */
 function isDefaultCasdoorLogo(logo: string | undefined | null) {
-  return typeof logo === "string" && logo.endsWith("/img/casdoor-logo_1185x256.png");
+  return typeof logo === "string" && (logo.endsWith("/img/wsso-logo_1185x256.png") || logo.endsWith("/img/casdoor-logo_1185x256.png"));
 }
 
 /**
@@ -314,7 +314,10 @@ export function getThemedLogo(
       return getLogo(themes);
     }
   }
-  return logo || getLogo(themes);
+  if (!logo || isDefaultCasdoorLogo(logo)) {
+    return getLogo(themes);
+  }
+  return logo;
 }
 
 
@@ -2336,7 +2339,7 @@ export function getDefaultHtmlEmailContent() {
 <div class="email-container">
   <div class="header">
         
-        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Casdoor Logo" width="300">
+        <img src="${StaticBaseUrl}/img/wsso-logo_1185x256.png" alt="Casdoor Logo" width="300">
     </div>
     <p><strong>%{user.friendlyName}</strong>，您的验证码如下</p>
     <p>请使用此验证码完成操作，10 分钟内有效</p>
@@ -2379,7 +2382,7 @@ export function getDefaultInvitationHtmlEmailContent() {
 <div class="email-container">
   <div class="header">
         
-        <img src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png" alt="Casdoor Logo" width="300">
+        <img src="${StaticBaseUrl}/img/wsso-logo_1185x256.png" alt="Casdoor Logo" width="300">
     </div>
     <p>您已被邀请加入</p>
     <div class="code">
