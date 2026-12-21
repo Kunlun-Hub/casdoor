@@ -66,8 +66,8 @@ func (c *ApiController) CloudSignin() {
 // writeCloudSigninPage answers the form post with a page: on success it goes on to the console from this site, so
 // the new session cookie is sent with it
 func (c *ApiController) writeCloudSigninPage(status int, msg string) {
-	logo := fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetConfigString("staticBaseUrl"))
-	logoDark := fmt.Sprintf("%s/img/casdoor-logo_1185x256_dark.png", conf.GetConfigString("staticBaseUrl"))
+	logo := fmt.Sprintf("%s/img/wsso-logo_1185x256.png", conf.GetConfigString("staticBaseUrl"))
+	logoDark := fmt.Sprintf("%s/img/wsso-logo_1185x256_dark.png", conf.GetConfigString("staticBaseUrl"))
 	if organization, err := object.GetOrganization("admin/built-in"); err == nil && organization != nil && organization.Logo != "" {
 		logo = organization.Logo
 		logoDark = organization.LogoDark

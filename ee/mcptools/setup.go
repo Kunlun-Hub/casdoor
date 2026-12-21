@@ -274,7 +274,7 @@ func newApplication(organization string, name string, displayName string, homepa
 		"displayName":    displayName,
 		"category":       "Default",
 		"type":           "All",
-		"logo":           fmt.Sprintf("%s/img/casdoor-logo_1185x256.png", conf.GetConfigString("staticBaseUrl")),
+		"logo":           fmt.Sprintf("%s/img/wsso-logo_1185x256.png", conf.GetConfigString("staticBaseUrl")),
 		"homepageUrl":    homepageUrl,
 		"enablePassword": true,
 		"enableSignUp":   enableSignUp,
