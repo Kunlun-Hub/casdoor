@@ -34,10 +34,18 @@ func GetWebAuthnObject(host string) (*webauthn.WebAuthn, error) {
 		return nil, err
 	}
 
+	rpDisplayName := strings.TrimSpace(conf.GetConfigString("webAuthnRpDisplayName"))
+	if rpDisplayName == "" {
+		rpDisplayName = strings.TrimSpace(conf.GetConfigString("appname"))
+	}
+	if rpDisplayName == "" || strings.EqualFold(rpDisplayName, "casdoor") {
+		rpDisplayName = "WSSO"
+	}
+
 	webAuthn, err := webauthn.New(&webauthn.Config{
-		RPDisplayName: conf.GetConfigString("appname"), // Display Name for your site
-		RPID:          rpId,                            // Generally the domain name for your site
-		RPOrigins:     rpOrigins,                       // The origin URLs for WebAuthn requests, without the base path
+		RPDisplayName: rpDisplayName, // Display Name for your site
+		RPID:          rpId,          // Generally the domain name for your site
+		RPOrigins:     rpOrigins,     // The origin URLs for WebAuthn requests, without the base path
 		// RPIcon:     "https://duo.com/logo.png",           // Optional icon URL for your site
 	})
 	if err != nil {

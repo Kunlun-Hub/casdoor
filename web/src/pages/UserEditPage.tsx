@@ -19,7 +19,6 @@ import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {Switch} from "@/components/ui/switch";
-import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip";
 import {CountryCodeSelect} from "@/components/common/CountryCodeSelect";
@@ -34,7 +33,6 @@ import {MapTable} from "@/components/crud/MapTable";
 import {formGridClass} from "@/components/crud/FormRow";
 import {AffiliationAddressSelect, AffiliationField, useAffiliation} from "@/components/user/AffiliationSelect";
 import {CartTable} from "@/components/user/CartTable";
-import {CasdoorAppQrCode, CasdoorAppUrl, CasdoorAuthenticatorLink} from "@/components/user/CasdoorAppConnector";
 import {ConsentTable} from "@/components/user/ConsentTable";
 import {MySessionTable} from "@/components/user/MySessionTable";
 import {MyAgentConnections, MyCibaRequests, MyVaultCredentials} from "@/components/agent/MyAgentAccess";
@@ -99,7 +97,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
   const params = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const {account, accessToken, reload: reloadAccount} = useAccount();
+  const {account, reload: reloadAccount} = useAccount();
   const returnUrl = new URLSearchParams(location.search).get("returnUrl") ?? "";
   // "/account" edits the signed-in user, every other route takes the name from the URL
   const organizationName = self ? account?.owner ?? "" : params.organizationName ?? "";
@@ -994,83 +992,6 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
         />
       </AccountItemRow>
     ),
-    "MFA accounts": (
-      <AccountItemRow name="MFA accounts" labelKey="user:MFA accounts" block>
-        <div className="space-y-2">
-          {/* the Casdoor Authenticator app takes these over by scanning the QR / opening the link */}
-          <p className="text-sm text-muted-foreground">
-            {i18next.t("user:Scan the QR code with Casdoor Authenticator to sync these MFA accounts to your phone")}
-          </p>
-          <CasdoorAuthenticatorLink />
-          <div className="flex flex-wrap gap-2">
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" size="sm">{i18next.t("general:QR Code")}</Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto">
-                <CasdoorAppQrCode accessToken={accessToken ?? undefined} icon={user.avatar} />
-              </PopoverContent>
-            </Popover>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" size="sm">{i18next.t("general:URL")}</Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-96">
-                <CasdoorAppUrl accessToken={accessToken ?? undefined} />
-              </PopoverContent>
-            </Popover>
-          </div>
-          <EditableTable
-            rows={user.mfaAccounts ?? []}
-            onChange={(rows) => updateField("mfaAccounts", rows)}
-            newRow={() => ({accountName: "", issuer: "", secretKey: "", origin: ""})}
-            columns={[
-              {
-                key: "accountName",
-                title: i18next.t("cert:Account"),
-                width: 180,
-                render: (row: any, _i, patch) => (
-                  <Input value={row.accountName ?? ""} onChange={(e) => patch({accountName: e.target.value})} />
-                ),
-              },
-              {
-                key: "issuer",
-                title: "Issuer",
-                width: 180,
-                render: (row: any, _i, patch) => (
-                  <Input value={row.issuer ?? ""} onChange={(e) => patch({issuer: e.target.value})} />
-                ),
-              },
-              {
-                key: "origin",
-                title: i18next.t("general:URL"),
-                width: 180,
-                render: (row: any, _i, patch) => (
-                  <Input value={row.origin ?? ""} onChange={(e) => patch({origin: e.target.value})} />
-                ),
-              },
-              {
-                key: "secretKey",
-                title: i18next.t("provider:Secret key"),
-                render: (row: any, _i, patch) => (
-                  <Input
-                    type="password"
-                    value={row.secretKey ?? ""}
-                    onChange={(e) => patch({secretKey: e.target.value})}
-                  />
-                ),
-              },
-              {
-                key: "logo",
-                title: i18next.t("general:Logo"),
-                width: 70,
-                render: (row: any) => <IssuerLogo issuer={row.issuer} />,
-              },
-            ]}
-          />
-        </div>
-      </AccountItemRow>
-    ),
     "WebAuthn credentials": (
       <AccountItemRow name="WebAuthn credentials" labelKey="user:WebAuthn credentials" block>
         <WebauthnCredentialTable
@@ -1423,22 +1344,5 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
         </div>
       ) : null}
     </EditPageShell>
-  );
-}
-
-/** the well-known logo of an MFA issuer, falling back to a generic one */
-function IssuerLogo({issuer}: {issuer?: string}) {
-  const src = issuer
-    ? `${Setting.StaticBaseUrl}/img/social_${issuer.toLowerCase()}.png`
-    : `${Setting.StaticBaseUrl}/img/social_default.png`;
-  return (
-    <img
-      className="h-9 w-9 rounded"
-      src={src}
-      alt={issuer ?? "default"}
-      onError={(e) => {
-        (e.currentTarget as HTMLImageElement).src = `${Setting.StaticBaseUrl}/img/social_default.png`;
-      }}
-    />
   );
 }

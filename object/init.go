@@ -125,7 +125,6 @@ func GetDefaultAccountItems() []*AccountItem {
 		{Name: "Last signin IP", Visible: true, ViewRule: "Self", ModifyRule: "Admin"},
 		{Name: "Managed accounts", Visible: true, ViewRule: "Self", ModifyRule: "Self"},
 		{Name: "Face ID", Visible: true, ViewRule: "Self", ModifyRule: "Self"},
-		{Name: "MFA accounts", Visible: true, ViewRule: "Self", ModifyRule: "Self"},
 		{Name: "Need update password", Visible: true, ViewRule: "Admin", ModifyRule: "Admin"},
 		{Name: "IP whitelist", Visible: true, ViewRule: "Admin", ModifyRule: "Admin"},
 	}

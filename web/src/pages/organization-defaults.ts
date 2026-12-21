@@ -105,7 +105,6 @@ export function newOrganization(createdTime: string) {
       {name: "Last signin IP", visible: true, viewRule: "Self", modifyRule: "Admin"},
       {name: "Managed accounts", visible: true, viewRule: "Self", modifyRule: "Self"},
       {name: "Face ID", visible: true, viewRule: "Self", modifyRule: "Self"},
-      {name: "MFA accounts", visible: true, viewRule: "Self", modifyRule: "Self"},
       {name: "Need update password", visible: true, viewRule: "Admin", modifyRule: "Admin"},
       {name: "IP whitelist", visible: true, viewRule: "Admin", modifyRule: "Admin"},
     ],
