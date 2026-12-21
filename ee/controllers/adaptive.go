@@ -8,25 +8,9 @@ package controllers
 
 import (
 	"github.com/beego/beego/v2/server/web/pagination"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/util"
 )
-
-// requireLicensedAdmin checks the license of the feature and that the current user administers the organization in
-// the query parameter "owner", then returns that organization
-func (c *ApiController) requireLicensedAdmin(editionName string, feature string) (string, bool) {
-	if err := edition.Require(editionName, feature); err != nil {
-		c.ResponseError(err.Error())
-		return "", false
-	}
-	owner := c.Ctx.Input.Query("owner")
-	if owner == "" || !c.IsAdminOfOrganization(owner) {
-		c.ResponseError(c.T("auth:Unauthorized operation"))
-		return "", false
-	}
-	return owner, true
-}
 
 func (c *ApiController) getPageParams() (int, string, string, string, string) {
 	limit := util.ParseInt(c.Ctx.Input.Query("pageSize"))
@@ -44,7 +28,7 @@ func (c *ApiController) getPageParams() (int, string, string, string, string) {
 // @Success 200 {array} ee.SigninRiskEvent The Response object
 // @router /get-signin-risk-events [get]
 func (c *ApiController) GetSigninRiskEvents() {
-	owner, ok := c.requireLicensedAdmin(edition.Commercial, edition.FeatureAdaptiveRisk)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -72,7 +56,7 @@ func (c *ApiController) GetSigninRiskEvents() {
 // @Success 200 {object} ee.SigninRiskSummary The Response object
 // @router /get-signin-risk-summary [get]
 func (c *ApiController) GetSigninRiskSummary() {
-	owner, ok := c.requireLicensedAdmin(edition.Commercial, edition.FeatureAdaptiveRisk)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}

@@ -17,6 +17,17 @@ import (
 	"github.com/casdoor/casdoor/util"
 )
 
+// requireOrganizationAdmin checks that the current user administers the organization in the query parameter
+// "owner", then returns that organization
+func (c *ApiController) requireOrganizationAdmin() (string, bool) {
+	owner := c.Ctx.Input.Query("owner")
+	if owner == "" || !c.IsAdminOfOrganization(owner) {
+		c.ResponseError(c.T("auth:Unauthorized operation"))
+		return "", false
+	}
+	return owner, true
+}
+
 // requireEnterpriseAdmin checks that the enterprise feature is licensed and that the current user administers the
 // organization in the query parameter "owner", then returns that organization
 func (c *ApiController) requireEnterpriseAdmin(feature string) (string, bool) {
@@ -24,13 +35,7 @@ func (c *ApiController) requireEnterpriseAdmin(feature string) (string, bool) {
 		c.ResponseError(err.Error())
 		return "", false
 	}
-	owner := c.Ctx.Input.Query("owner")
-	user := c.GetCurrentUser()
-	if owner == "" || user == nil || !(c.IsGlobalAdmin() || (user.IsAdmin && user.Owner == owner)) {
-		c.ResponseError(c.T("auth:Unauthorized operation"))
-		return "", false
-	}
-	return owner, true
+	return c.requireOrganizationAdmin()
 }
 
 // VerifyRecords
@@ -41,7 +46,7 @@ func (c *ApiController) requireEnterpriseAdmin(feature string) (string, bool) {
 // @Success 200 {object} object.RecordChainResult The Response object
 // @router /verify-records [get]
 func (c *ApiController) VerifyRecords() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureTamperProofLogs)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -81,7 +86,7 @@ func (c *ApiController) GetComplianceReport() {
 // @Success 200 {array} object.SodConflict The Response object
 // @router /get-sod-conflicts [get]
 func (c *ApiController) GetSodConflicts() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureSod)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -241,7 +246,7 @@ func (c *ApiController) GetSecurityReportDocx() {
 // @Success 200 {array} object.ConsentLog The Response object
 // @router /get-consent-logs [get]
 func (c *ApiController) GetConsentLogs() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureConsentLog)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}

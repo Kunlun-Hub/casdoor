@@ -19,7 +19,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/mcp"
 	"github.com/casdoor/casdoor/util"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
@@ -128,18 +127,6 @@ func checkServer(server *Server) error {
 	}
 	if server.UntrustedContentPolicy != "" && server.UntrustedContentPolicy != UntrustedContentPolicyBlock && server.UntrustedContentPolicy != UntrustedContentPolicyApprove {
 		return fmt.Errorf("unknown untrusted content policy: %s", server.UntrustedContentPolicy)
-	}
-	if server.UntrustedContentPolicy == UntrustedContentPolicyApprove {
-		if err := edition.Require(edition.Enterprise, edition.FeatureMcpApproval); err != nil {
-			return err
-		}
-	}
-	for _, tool := range server.Tools {
-		if tool.RequireApproval {
-			if err := edition.Require(edition.Enterprise, edition.FeatureMcpApproval); err != nil {
-				return err
-			}
-		}
 	}
 	if server.VaultProvider != "" {
 		provider, err := getVaultProvider(server.Owner, server.VaultProvider)

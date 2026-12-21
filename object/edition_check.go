@@ -15,8 +15,6 @@
 package object
 
 import (
-	"encoding/json"
-
 	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/util"
@@ -34,11 +32,6 @@ func CheckApplicationEdition(application *Application) error {
 			return err
 		}
 	}
-	if application.IsCertLoginEnabled() {
-		if err := edition.Require(edition.Enterprise, edition.FeatureCertLogin); err != nil {
-			return err
-		}
-	}
 	if err := CheckProvisioningConfig(application); err != nil {
 		return err
 	}
@@ -52,9 +45,6 @@ func CheckApplicationEdition(application *Application) error {
 	}
 	if application.EnableExclusiveSignin {
 		return edition.Require(edition.Commercial, edition.FeatureExclusiveSignin)
-	}
-	if application.InactiveTimeoutMinutes > 0 {
-		return edition.Require(edition.Commercial, edition.FeatureInactiveTimeout)
 	}
 	if util.InSlice(application.GrantTypes, MobileOneClickGrantType) {
 		return edition.Require(edition.Commercial, edition.FeatureMobileOneClick)
@@ -78,9 +68,6 @@ func CheckOrganizationEdition(organization *Organization) error {
 	if len(organization.IdJagIssuers) > 0 {
 		return edition.Require(edition.Commercial, edition.FeatureIdJag)
 	}
-	if !organization.SecurityPolicy.isEmpty() {
-		return edition.Require(edition.Commercial, edition.FeatureSecurityPolicy)
-	}
 	if organization.IsTrusted {
 		return edition.Require(edition.Commercial, edition.FeatureTrustedOrg)
 	}
@@ -93,34 +80,6 @@ func checkOrganizationEnterpriseEdition(organization *Organization) error {
 	}
 	if organization.PasswordType == "pbkdf2-sm3" {
 		return edition.Require(edition.Enterprise, edition.FeatureGuomi)
-	}
-	policy := organization.EnterprisePolicy
-	if policy == nil {
-		return nil
-	}
-	if policy.SeparationOfDuties {
-		return edition.Require(edition.Enterprise, edition.FeatureAdminSeparation)
-	}
-	if policy.TamperProofRecords {
-		return edition.Require(edition.Enterprise, edition.FeatureTamperProofLogs)
-	}
-	if len(policy.EncryptedFields) > 0 {
-		return edition.Require(edition.Enterprise, edition.FeatureFieldEncryption)
-	}
-	if len(policy.SodRules) > 0 {
-		return edition.Require(edition.Enterprise, edition.FeatureSod)
-	}
-	if policy.RecordConsents {
-		return edition.Require(edition.Enterprise, edition.FeatureConsentLog)
-	}
-	if len(policy.DelegatedAdmins) > 0 {
-		return edition.Require(edition.Enterprise, edition.FeatureDelegatedAdmin)
-	}
-	if policy.CryptoPolicy != "" {
-		return edition.Require(edition.Enterprise, edition.FeatureCryptoPolicy)
-	}
-	if policy.CertLogin.IsEnabled() {
-		return edition.Require(edition.Enterprise, edition.FeatureCertLogin)
 	}
 	return nil
 }
@@ -147,44 +106,4 @@ func CheckSyncerEdition(syncer *Syncer) error {
 		return edition.Require(edition.Commercial, edition.FeatureKeycloakSyncer)
 	}
 	return nil
-}
-
-// isEmpty tells whether no setting of the policy is turned on, as the organization page sends an object of
-// zero values once the security tab is opened
-func (policy *SecurityPolicy) isEmpty() bool {
-	if policy == nil {
-		return true
-	}
-	data, err := json.Marshal(policy)
-	if err != nil {
-		return false
-	}
-	fields := map[string]interface{}{}
-	if err = json.Unmarshal(data, &fields); err != nil {
-		return false
-	}
-	for _, value := range fields {
-		switch v := value.(type) {
-		case nil:
-		case bool:
-			if v {
-				return false
-			}
-		case float64:
-			if v != 0 {
-				return false
-			}
-		case string:
-			if v != "" {
-				return false
-			}
-		case []interface{}:
-			if len(v) > 0 {
-				return false
-			}
-		default:
-			return false
-		}
-	}
-	return true
 }

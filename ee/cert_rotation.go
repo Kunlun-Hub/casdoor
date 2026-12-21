@@ -44,11 +44,15 @@ func getCertExpireTime(cert *object.Cert) (time.Time, bool) {
 // RotateCert generates a new key pair for a JWT signing cert. The tokens get a new "kid", and the previous key
 // stays in the JWKS and verifies the tokens it signed until the next rotation.
 func RotateCert(cert *object.Cert) error {
-	if cert.Type != "x509" {
-		return fmt.Errorf("only the x509 certs that sign tokens can be rotated, the cert: %s is %s", cert.GetId(), cert.Type)
-	}
 	if err := edition.Require(edition.Commercial, edition.FeatureKeyRotation); err != nil {
 		return err
+	}
+	return rotateCert(cert)
+}
+
+func rotateCert(cert *object.Cert) error {
+	if cert.Type != "x509" {
+		return fmt.Errorf("only the x509 certs that sign tokens can be rotated, the cert: %s is %s", cert.GetId(), cert.Type)
 	}
 	if cert.IsHsmKey() {
 		return fmt.Errorf("the private key of the cert: %s is in the HSM, create a new key in the HSM, then set it as the key reference and generate the certificate", cert.GetId())
@@ -131,7 +135,7 @@ func CheckCertExpiration() error {
 		}
 
 		if policy.AutoRotateCerts && cert.Type == "x509" && cert.PrivateKey != "" {
-			err = RotateCert(cert)
+			err = rotateCert(cert)
 			if err != nil {
 				logs.Warn("the cert: %s is not rotated: %s", cert.GetId(), err.Error())
 			} else {

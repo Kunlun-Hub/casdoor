@@ -14,16 +14,14 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
 
-// GetEnterprisePolicy returns the organization's enterprise policy, or nil when there is none or the license gives
-// a lower edition than the enterprise one
+// GetEnterprisePolicy returns the organization's enterprise policy, or nil when there is none
 func GetEnterprisePolicy(organization *object.Organization) *object.EnterprisePolicy {
-	if organization == nil || organization.EnterprisePolicy == nil || !edition.Has(edition.Enterprise) {
+	if organization == nil || organization.EnterprisePolicy == nil {
 		return nil
 	}
 	return organization.EnterprisePolicy
@@ -39,7 +37,7 @@ var enterprisePolicyCache sync.Map
 // GetCachedEnterprisePolicy is the enterprise policy of an organization cached for 10 seconds, for the checks on
 // every request and every loaded user
 func GetCachedEnterprisePolicy(owner string) *object.EnterprisePolicy {
-	if owner == "" || !edition.Has(edition.Enterprise) {
+	if owner == "" {
 		return nil
 	}
 	if value, ok := enterprisePolicyCache.Load(owner); ok {

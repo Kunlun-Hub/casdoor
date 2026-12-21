@@ -1924,7 +1924,7 @@ func (c *ApiController) Login() {
 			}
 
 			// the application's own idle timeout: an idle Casdoor session can't sign in to it without the password again
-			if application.InactiveTimeoutMinutes > 0 && edition.Has(edition.Commercial) {
+			if application.InactiveTimeoutMinutes > 0 {
 				if previousTime, ok := c.Ctx.Input.GetData("previousRequestTime").(time.Time); ok && time.Since(previousTime) > time.Duration(application.InactiveTimeoutMinutes)*time.Minute {
 					c.ClearUserSession()
 					c.ResponseError(fmt.Sprintf(c.T("auth:Timeout for inactivity of %d minutes"), application.InactiveTimeoutMinutes))

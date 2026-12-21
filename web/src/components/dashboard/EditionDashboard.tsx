@@ -74,7 +74,7 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "inactive",
-      edition: "Commercial",
+      edition: "Community",
       ok: data.inactiveUsers === 0 || (orgs > 0 && missing("disableInactive") === 0),
       title: i18next.t("home:Inactive accounts"),
       detail: data.inactiveUsers === 0
@@ -85,7 +85,7 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "session",
-      edition: "Commercial",
+      edition: "Community",
       ok: data.applications === 0 || data.applicationsWithSessionControl === data.applications || (orgs > 0 && missing("inactiveTimeout") === 0),
       title: i18next.t("home:Session control"),
       detail: i18next.t("home:Applications with session control (%s / %d)")
@@ -95,7 +95,7 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "passwordCheck",
-      edition: "Commercial",
+      edition: "Community",
       ok: orgs > 0 && missing("passwordCheck") === 0,
       title: i18next.t("home:Weak and leaked passwords"),
       detail: missing("passwordCheck") === 0
@@ -106,7 +106,7 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "stuffing",
-      edition: "Commercial",
+      edition: "Community",
       ok: orgs > 0 && missing("stuffing") === 0,
       title: i18next.t("home:Credential stuffing"),
       detail: missing("stuffing") === 0
@@ -117,7 +117,7 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "signinAlert",
-      edition: "Commercial",
+      edition: "Community",
       ok: orgs > 0 && missing("signinAlert") === 0,
       title: i18next.t("organization:Sign-in alerts"),
       detail: missing("signinAlert") === 0
@@ -128,7 +128,7 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "certs",
-      edition: "Commercial",
+      edition: "Community",
       ok: data.certsExpiring === 0,
       title: i18next.t("home:Signing keys and certificates"),
       detail: data.certsExpiring > 0
@@ -141,7 +141,7 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "masking",
-      edition: "Commercial",
+      edition: "Community",
       ok: orgs > 0 && missing("masking") === 0,
       title: i18next.t("home:Personal data masking"),
       detail: missing("masking") === 0
@@ -461,9 +461,8 @@ export function SecurityChecks({edition, checks: allChecks}: {edition: string; c
   );
 }
 
-/** Sign-ins and what the commercial features caught lately; the community edition sees it blurred behind its offer. */
-export function SigninRisk({edition, data}: {edition: string; data: DashboardSecurity}) {
-  const unlocked = hasEdition(edition, "Commercial");
+/** Sign-ins and what the security features caught lately. */
+export function SigninRisk({data}: {data: DashboardSecurity}) {
   const chartData = data.signinDates.map((date, index) => ({
     date: date.slice(5),
     ok: data.signins[index] ?? 0,
@@ -483,10 +482,9 @@ export function SigninRisk({edition, data}: {edition: string; data: DashboardSec
     <Card className="relative flex flex-col overflow-hidden">
       <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
         <CardTitle className="text-base">{i18next.t("home:Sign-in risk")}</CardTitle>
-        {unlocked ? null : <EditionBadge edition="Commercial" />}
       </CardHeader>
       <CardContent className="flex flex-1 flex-col">
-        <div className={cn("flex flex-1 flex-col gap-4", !unlocked && "pointer-events-none select-none blur-[5px]")} aria-hidden={!unlocked}>
+        <div className="flex flex-1 flex-col gap-4">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="rounded-lg border p-3">
@@ -515,15 +513,6 @@ export function SigninRisk({edition, data}: {edition: string; data: DashboardSec
             </ResponsiveContainer>
           </div>
         </div>
-        {unlocked ? null : (
-          <div className="absolute inset-0 top-14 flex flex-col items-center justify-center gap-3 bg-background/40 px-6 text-center">
-            <Lock className="size-6 text-muted-foreground" />
-            <div className="max-w-sm text-sm">
-              {i18next.t("home:See failed sign-ins, sign-ins from new places and devices, and blocked agent calls with the commercial edition.")}
-            </div>
-            <UpgradeButton edition="Commercial" />
-          </div>
-        )}
       </CardContent>
     </Card>
   );

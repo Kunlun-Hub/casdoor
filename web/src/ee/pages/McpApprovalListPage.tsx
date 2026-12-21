@@ -12,7 +12,6 @@ import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import {Loading} from "@/components/common/Loading";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {SearchableSelect} from "@/components/common/SearchableSelect";
 import {PageHeader} from "@/components/crud/PageHeader";
 import {useOrganizationFilter} from "@/hooks/use-organization";
@@ -98,7 +97,6 @@ export default function McpApprovalListPage() {
           </div>
         )}
       />
-      <EditionNotice edition="Enterprise" />
       {approvals === null ? (
         <Loading />
       ) : (

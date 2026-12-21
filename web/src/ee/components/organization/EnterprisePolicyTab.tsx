@@ -16,7 +16,6 @@ import {SearchableSelect} from "@/components/common/SearchableSelect";
 import {SelectField} from "@/components/common/SelectField";
 import {ActionSelect} from "@/components/common/ActionSelect";
 import {FormRow} from "@/components/crud/FormRow";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {useApplicationOptions, useGroupNameOptions, useRoleOptions, useUserNameOptions} from "@/hooks/use-options";
 import * as ServerBackend from "@/backend/ServerBackend";
 
@@ -122,7 +121,7 @@ function CertLoginSection({owner, value, onChange}: {owner: string; value: any; 
   );
 }
 
-/** The organization's compliance and governance settings, which need an enterprise edition license. */
+/** The organization's compliance and governance settings. */
 export function EnterprisePolicyTab({owner, policy, onChange}: {owner: string; policy: any; onChange: (policy: any) => void}) {
   const value = policy ?? {};
   const set = (key: string, v: any) => onChange({...value, [key]: v});
@@ -167,10 +166,6 @@ export function EnterprisePolicyTab({owner, policy, onChange}: {owner: string; p
 
   return (
     <>
-      <div className="col-span-full">
-        <EditionNotice edition="Enterprise" />
-      </div>
-
       {section("organization:Separation of admins", "organization:Separation of admins - Tooltip")}
       {toggle("separationOfDuties", "organization:Separate the admins")}
       {value.separationOfDuties ? (

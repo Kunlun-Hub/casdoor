@@ -11,7 +11,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -51,15 +50,15 @@ type DelegatedAdminInfo struct {
 	Message      string   `json:"message,omitempty"`
 }
 
-// GetDelegatedScope returns what the user administers as a delegated admin, or nil when the user isn't one, is an
-// organization admin anyway, or the license doesn't cover the delegated administration
+// GetDelegatedScope returns what the user administers as a delegated admin, or nil when the user isn't one or is an
+// organization admin anyway
 func GetDelegatedScope(user *object.User) (*DelegatedScope, error) {
 	if user == nil || user.IsAdmin || user.IsGlobalAdmin() || user.IsForbidden || user.IsDeleted {
 		return nil, nil
 	}
 	policy := GetCachedEnterprisePolicy(user.Owner)
 	delegatedAdmin := policy.GetDelegatedAdmin(user.Name)
-	if delegatedAdmin == nil || !edition.Has(edition.Enterprise) {
+	if delegatedAdmin == nil {
 		return nil, nil
 	}
 
@@ -115,8 +114,7 @@ func GetDelegatedScope(user *object.User) (*DelegatedScope, error) {
 	return scope, nil
 }
 
-// GetDelegatedAdminInfo is the delegated administration of the user for the console, also when the license has
-// lapsed so that the console can say why the user can't administer anything
+// GetDelegatedAdminInfo is the delegated administration of the user for the console
 func GetDelegatedAdminInfo(user *object.User) (*DelegatedAdminInfo, error) {
 	if user == nil || user.IsAdmin || user.IsGlobalAdmin() {
 		return nil, nil
@@ -131,10 +129,6 @@ func GetDelegatedAdminInfo(user *object.User) (*DelegatedAdminInfo, error) {
 	}
 
 	info := &DelegatedAdminInfo{RootGroups: []string{}, Groups: []string{}, Applications: []string{}, Actions: []string{}}
-	if err = edition.Require(edition.Enterprise, edition.FeatureDelegatedAdmin); err != nil {
-		info.Message = err.Error()
-		return info, nil
-	}
 	scope, err := GetDelegatedScope(user)
 	if err != nil || scope == nil {
 		return info, err

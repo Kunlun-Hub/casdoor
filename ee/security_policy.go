@@ -13,25 +13,20 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/robfig/cron/v3"
 )
 
-// GetSecurityPolicy returns the organization's security policy, or nil when there is none or the license
-// gives a lower edition than the commercial one
+// GetSecurityPolicy returns the organization's security policy, or nil when there is none
 func GetSecurityPolicy(organization *object.Organization) *object.SecurityPolicy {
-	if organization == nil || organization.SecurityPolicy == nil || !edition.Has(edition.Commercial) {
+	if organization == nil || organization.SecurityPolicy == nil {
 		return nil
 	}
 	return organization.SecurityPolicy
 }
 
 func GetSecurityPolicyByOwner(owner string) *object.SecurityPolicy {
-	if !edition.Has(edition.Commercial) {
-		return nil
-	}
 	organization, err := object.LookupOrganization("admin", owner)
 	if err != nil {
 		return nil
@@ -48,7 +43,7 @@ var securityPolicyCache sync.Map
 
 // GetCachedSecurityPolicy is GetSecurityPolicyByOwner cached for a minute, for the checks on every request
 func GetCachedSecurityPolicy(owner string) *object.SecurityPolicy {
-	if !edition.Has(edition.Commercial) || owner == "" {
+	if owner == "" {
 		return nil
 	}
 	if value, ok := securityPolicyCache.Load(owner); ok {
@@ -145,9 +140,6 @@ func DisableInactiveUsers() error {
 }
 
 func runSecurityJob(name string, job func() error) {
-	if !edition.Has(edition.Commercial) {
-		return
-	}
 	if err := job(); err != nil {
 		logs.Warn("security job %s failed: %s", name, err.Error())
 	}

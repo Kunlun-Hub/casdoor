@@ -24,7 +24,6 @@ import (
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/beego/beego/v2/server/web"
 	"github.com/casdoor/casdoor/conf"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
@@ -178,19 +177,12 @@ func serve(status *ListenerStatus, listener net.Listener, mainPort int, middlewa
 	})
 }
 
-func startListener(name string, portKey string, feature string, mainPort int, middleware web.MiddleWare, wrap func(net.Listener) (net.Listener, []string, error)) {
+func startListener(name string, portKey string, mainPort int, middleware web.MiddleWare, wrap func(net.Listener) (net.Listener, []string, error)) {
 	port := getPort(portKey)
 	if port == 0 {
 		return
 	}
 	status := &ListenerStatus{Name: name, Port: port, Certificates: []string{}}
-
-	if err := edition.Require(edition.Enterprise, feature); err != nil {
-		status.Error = err.Error()
-		setStatus(status)
-		logs.Error("%s port %d is not started: %s", name, port, err.Error())
-		return
-	}
 
 	listener, err := net.Listen("tcp", fmt.Sprintf(":%d", port))
 	if err != nil {
@@ -215,10 +207,9 @@ func startListener(name string, portKey string, feature string, mainPort int, mi
 }
 
 // Start opens the certificate sign-in port (certLoginPort) when it is configured, serving the same routes as the
-// main port. Without an enterprise edition license it is not opened, which is logged and shown to global admins on
-// the system info page
+// main port
 func Start(mainPort int, middleware web.MiddleWare) {
-	startListener(ListenerCertLogin, "certLoginPort", edition.FeatureCertLogin, mainPort, middleware, func(listener net.Listener) (net.Listener, []string, error) {
+	startListener(ListenerCertLogin, "certLoginPort", mainPort, middleware, func(listener net.Listener) (net.Listener, []string, error) {
 		config, certificates, err := getCertLoginTlsConfig()
 		if err != nil {
 			return nil, nil, err

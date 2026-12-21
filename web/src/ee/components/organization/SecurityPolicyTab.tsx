@@ -14,12 +14,11 @@ import {SelectField} from "@/components/common/SelectField";
 import * as IntegrationBackend from "@/backend/IntegrationBackend";
 import {getActionKind, parseBundle} from "@/lib/integration";
 import {FormRow} from "@/components/crud/FormRow";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import * as Setting from "@/lib/setting";
 import {RiskSignals} from "@/lib/risk-signals";
 
 
-/** The organization's security and risk control settings, which need a commercial edition license. */
+/** The organization's security and risk control settings. */
 export function SecurityPolicyTab({owner, policy, onChange}: {owner: string; policy: any; onChange: (policy: any) => void}) {
   const value = policy ?? {};
   const set = (key: string, v: any) => onChange({...value, [key]: v});
@@ -62,10 +61,6 @@ export function SecurityPolicyTab({owner, policy, onChange}: {owner: string; pol
 
   return (
     <>
-      <div className="col-span-full">
-        <EditionNotice />
-      </div>
-
       {section("organization:Sessions and accounts")}
       {number("inactiveTimeoutMinutes", "organization:Inactive timeout minutes")}
       {number("disableInactiveUserDays", "organization:Disable inactive users after days")}

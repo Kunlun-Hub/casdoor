@@ -28,7 +28,6 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/action"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -395,9 +394,6 @@ type CertLoginInput struct {
 // and the signature of the challenge if any, by Casdoor itself or by the organization's verifier action, and returns
 // the user it identifies and the fingerprint of the user's certificate
 func VerifyCertLogin(organizationName string, input *CertLoginInput, lang string) (*object.User, string, error) {
-	if err := edition.Require(edition.Enterprise, edition.FeatureCertLogin); err != nil {
-		return nil, "", err
-	}
 	if input == nil || len(input.Ders) == 0 {
 		return nil, "", errors.New(i18n.Translate(lang, "enterprise:No client certificate was presented"))
 	}

@@ -84,7 +84,6 @@ export function ApplicationAuthenticationTab({application, updateField}: Applica
           value={application.inactiveTimeoutMinutes || ""}
           onChange={(e) => updateField("inactiveTimeoutMinutes", Setting.myParseInt(e.target.value))}
         />
-        {application.inactiveTimeoutMinutes > 0 ? <EditionNotice /> : null}
       </FormRow>
       <FormRow labelKey="application:Signin session">
         <Switch

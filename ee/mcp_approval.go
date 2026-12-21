@@ -15,7 +15,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -122,10 +121,6 @@ func GetPendingMcpApprovalCount(owner string) (int64, error) {
 // CheckMcpApproval lets a call of a tool that needs approval through when an approved and unused approval matches it,
 // and marks the approval used. Otherwise it asks for one, reusing a pending request of the same call.
 func CheckMcpApproval(server *object.Server, caller *McpCaller, tool string, arguments string, traceId string, clientIp string, host string) (*McpApproval, bool, error) {
-	if err := edition.Require(edition.Enterprise, edition.FeatureMcpApproval); err != nil {
-		return nil, false, err
-	}
-
 	argumentsHash := getMcpArgumentsHash(arguments)
 	now := util.GetCurrentTime()
 	approvals := []*McpApproval{}
@@ -238,10 +233,6 @@ func notifyMcpApproval(approval *McpApproval, host string) {
 
 // DecideMcpApproval approves or rejects a pending call. Whoever asked for the call may not approve it.
 func DecideMcpApproval(id string, approver *object.User, isApproved bool, comment string) (bool, error) {
-	if err := edition.Require(edition.Enterprise, edition.FeatureMcpApproval); err != nil {
-		return false, err
-	}
-
 	approval, err := GetMcpApproval(id)
 	if err != nil {
 		return false, err
@@ -282,7 +273,7 @@ func DecideMcpApproval(id string, approver *object.User, isApproved bool, commen
 // checkAgentSod keeps an agent from calling a tool of a separation-of-duty rule while it is allowed two or more tools
 // of the rule, such as creating a payment and approving it
 func checkAgentSod(server *object.Server, subject *mcpToolSubject, tool string) (string, error) {
-	if subject.agent == "" || !edition.Has(edition.Enterprise) {
+	if subject.agent == "" {
 		return "", nil
 	}
 	policy := GetCachedEnterprisePolicy(server.Owner)

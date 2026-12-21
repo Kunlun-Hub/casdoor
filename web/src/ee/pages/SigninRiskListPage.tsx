@@ -10,7 +10,6 @@ import {Badge} from "@/components/ui/badge";
 import {CrudListPage} from "@/components/crud/CrudListPage";
 import {clientIpColumn, dateColumn, textColumn, valueFilters} from "@/components/crud/columns";
 import type {ColumnDef} from "@/components/crud/types";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {useRequestOrganization} from "@/hooks/use-organization";
 import {RiskSignals} from "@/lib/risk-signals";
 import * as AdaptiveBackend from "@/ee/backend/AdaptiveBackend";
@@ -143,7 +142,6 @@ export default function SigninRiskListPage() {
       description={i18next.t("enterprise:Sign-in risks - Tooltip")}
       header={
         <div>
-          <EditionNotice />
           <RiskSummary owner={organizationName} />
         </div>
       }

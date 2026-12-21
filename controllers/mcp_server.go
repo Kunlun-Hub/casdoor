@@ -582,10 +582,6 @@ func (c *ApiController) requireMcpApprovalAdmin(owner string) (*object.User, boo
 		c.ResponseError(c.T("auth:Unauthorized operation"))
 		return nil, false
 	}
-	if err := edition.Require(edition.Enterprise, edition.FeatureMcpApproval); err != nil {
-		c.ResponseError(err.Error())
-		return nil, false
-	}
 	return user, true
 }
 

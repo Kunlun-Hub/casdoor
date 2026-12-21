@@ -60,8 +60,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 	switch feature {
 	case edition.FeatureExclusiveSignin:
 		return c.T("edition:Exclusive sign-in")
-	case edition.FeatureInactiveTimeout:
-		return c.T("edition:Inactivity timeout")
 	case edition.FeatureMobileOneClick:
 		return c.T("edition:Mobile one-click login")
 	case edition.FeatureIdJag:
@@ -70,8 +68,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:MCP gateway")
 	case edition.FeatureKeycloakSyncer:
 		return c.T("edition:Keycloak syncer")
-	case edition.FeatureSecurityPolicy:
-		return c.T("edition:Security policy")
 	case edition.FeatureKeyRotation:
 		return c.T("edition:Signing key rotation")
 	case edition.FeaturePushMfa:
@@ -86,16 +82,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:Chinese SM cryptographic algorithms")
 	case edition.FeatureSiemFormats:
 		return c.T("edition:CEF and LEEF audit log formats")
-	case edition.FeatureAdminSeparation:
-		return c.T("edition:Three-admin separation")
-	case edition.FeatureTamperProofLogs:
-		return c.T("edition:Tamper-proof audit records")
-	case edition.FeatureFieldEncryption:
-		return c.T("edition:Encrypted personal fields")
-	case edition.FeatureSod:
-		return c.T("edition:Separation of duties")
-	case edition.FeatureConsentLog:
-		return c.T("edition:Consent log")
 	case edition.FeatureGovernance:
 		return c.T("edition:Account governance")
 	case edition.FeatureComplianceReport:
@@ -110,20 +96,12 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:Form autofill")
 	case edition.FeatureHsm:
 		return c.T("edition:Hardware security module")
-	case edition.FeatureCertLogin:
-		return c.T("edition:Certificate and UKey login")
 	case edition.FeaturePam:
 		return c.T("edition:Privileged account management")
 	case edition.FeatureAccessReview:
 		return c.T("edition:Access reviews")
-	case edition.FeatureDelegatedAdmin:
-		return c.T("edition:Delegated administration")
-	case edition.FeatureMcpApproval:
-		return c.T("edition:MCP tool call approval")
 	case edition.FeaturePqcMigration:
 		return c.T("edition:Post-quantum key migration")
-	case edition.FeatureCryptoPolicy:
-		return c.T("edition:CNSA 2.0 crypto policy")
 	case edition.FeatureMcpManagement:
 		return c.T("edition:MCP management tools")
 	case edition.FeatureMcpRollback:
@@ -134,8 +112,6 @@ func (c *ApiController) getEditionFeatureName(feature string) string {
 		return c.T("edition:Provisioning to legacy databases")
 	case edition.FeatureTrustedOrg:
 		return c.T("edition:Trusted organizations")
-	case edition.FeatureAdaptiveRisk:
-		return c.T("edition:Adaptive risk policy")
 	default:
 		return feature
 	}

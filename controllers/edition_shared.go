@@ -19,7 +19,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/form"
 	"github.com/casdoor/casdoor/object"
@@ -143,9 +142,6 @@ func (c *ApiController) GetCertLoginApplication(name string) (*object.Applicatio
 	}
 	if !application.IsCertLoginEnabled() {
 		return nil, errors.New(c.T("enterprise:The login method: login with certificate is not enabled for the application"))
-	}
-	if err = edition.Require(edition.Enterprise, edition.FeatureCertLogin); err != nil {
-		return nil, err
 	}
 	return application, nil
 }

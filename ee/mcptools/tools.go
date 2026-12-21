@@ -286,7 +286,7 @@ func (t *toolCall) getOrganization() (string, error) {
 // holdForApproval keeps a change of an agent waiting when the organization's enterprise policy asks an admin to
 // approve it first, a person working in the console isn't held
 func (t *toolCall) holdForApproval() bool {
-	if !edition.Has(edition.Enterprise) || t.caller.AuthMethod == "Session" {
+	if t.caller.AuthMethod == "Session" {
 		return false
 	}
 	policy := ee.GetCachedEnterprisePolicy(t.organization)
@@ -632,7 +632,7 @@ func (t *toolCall) record(result string, response string) {
 		t.c.Ctx.Input.SetParam("recordMcpResponse", fmt.Sprintf("{status:\"%s\", msg:\"%s\"}", status, strings.ReplaceAll(truncate(result+" "+response, 500), "\"", "'")))
 	}
 
-	if !edition.Has(edition.Commercial) || (!t.isWrite() && !object.IsMcpToolCallRecorded(t.organization)) {
+	if !t.isWrite() && !object.IsMcpToolCallRecorded(t.organization) {
 		return
 	}
 	limit := object.GetMcpRecordBodyLimit()

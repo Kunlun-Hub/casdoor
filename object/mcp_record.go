@@ -16,7 +16,6 @@ package object
 
 import (
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/xorm"
 )
@@ -51,13 +50,9 @@ type McpRecord struct {
 	Approval        string `xorm:"varchar(200)" json:"approval"`
 }
 
-// GetMcpRecordBodyLimit keeps the whole arguments and response of a tool call for the enterprise edition, as the
-// evidence of an incident review, and the beginning of them otherwise
+// GetMcpRecordBodyLimit keeps the whole arguments and response of a tool call, as the evidence of an incident review
 func GetMcpRecordBodyLimit() int {
-	if edition.Has(edition.Enterprise) {
-		return 1 << 20
-	}
-	return 4000
+	return 1 << 20
 }
 
 func IsMcpToolCallRecorded(owner string) bool {
