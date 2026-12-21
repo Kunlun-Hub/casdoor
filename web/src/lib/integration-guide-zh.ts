@@ -47,6 +47,32 @@ export const GUIDE_ZH: Record<string, GuideTranslation> = {
   },
   "auth0-migration": {
     description: "通过 Auth0 Management API 将 Auth0 租户迁移到 Casdoor：用户及其用户 ID 和社交账号关联、来自 Auth0 导出的密码哈希、应用及其 client ID 和 secret、作为群组的组织，以及角色及其用户。",
+    headline: "将 Auth0 租户迁移到 Casdoor",
+    summary: "Casdoor 通过 Auth0 Management API 读取租户，并在应用前预览将要添加的内容。用户保留其 Auth0 用户 ID（即令牌中的 `sub`）以及到 Google、GitHub 等社交提供商的关联；应用保留其 client ID 和 secret；组织变为用户组。Auth0 仅通过支持工单提供密码哈希，因此请将该文件随迁移一起上传，让用户保留密码。",
+    steps: [
+      {
+        title: "创建机器对机器应用",
+        text: "在 Auth0 仪表盘中创建一个 Machine to Machine 应用，授予其对 **Auth0 Management API** 的以下权限。复制其 client ID 和 client secret。",
+      },
+      {
+        title: "安装 Auth0 Migration",
+        text: "在 Casdoor 的 **集成市场** 页面中，将 Auth0 Migration 安装到租户要迁入的组织。",
+      },
+      {
+        title: "创建迁移",
+        text: "在 **管理 > 迁移** 下为该组织添加迁移，操作选择 Auth0 Migration，将 host 设为租户的域名（不是自定义域名），并填写应用的 client ID 和 secret。",
+      },
+      {
+        title: "上传密码哈希",
+        text: "Auth0 仅在付费计划下通过支持工单导出数据库用户的密码哈希。上传你获得的文件并随迁移一并使用；没有该文件时，数据库连接的用户首次登录 Casdoor 时需要设置新密码。",
+      },
+      {
+        title: "预览并应用",
+        text: "点击 **测试连接** 和 **预览** 查看将添加的内容以及无法导入的内容，然后点击 **应用**。之后再次应用只会添加新增内容，**撤销** 会删除迁移添加的所有内容。",
+      },
+    ],
+    tips: ["用户以其 Auth0 用户 ID 命名（例如数据库用户的 `64b1f...`），并像以前一样使用邮箱登录。", "Auth0 不会导出签名密钥或 MFA 因素：切换后用户需要重新登录，启用了 MFA 的用户需重新注册。", "报告会列出用户登录时使用的社交连接；请将这些提供商同样添加到 Casdoor 应用中，以保持关联可用。"],
+    sources: ["Auth0 Management API", "Auth0：导出密码哈希"],
   },
   authelia: {
     description: "让用户通过 OpenID Connect 经 Authelia 登录 Casdoor：提供商设置，以及要添加到 Authelia 配置中的客户端。",
@@ -103,6 +129,24 @@ export const GUIDE_ZH: Record<string, GuideTranslation> = {
   },
   chaoxing: {
     description: "让师生用超星学习通账号登录 Casdoor：按超星微服务开放平台的 OAuth 接口填好了授权、换取 access_token 和获取用户信息的地址。",
+    headline: "用超星学习通账号登录 Casdoor",
+    summary: "学校的老师和学生大多已经有学习通账号。把超星加成 Casdoor 的登录方式，大家用学习通账号就能登录你的 Casdoor 应用，账号、权限和其他登录方式仍由 Casdoor 管理。",
+    steps: [
+      {
+        title: "注册超星微服务开放平台账号",
+        text: "在超星微服务开放平台 `open.chaoxing.com` 注册账号。个人账号只能调用 OAuth 认证接口，接登录已经够用；企业账号要等平台审核。",
+      },
+      {
+        title: "创建应用",
+        text: "在开放平台上传一个应用（全网可用的市场应用），或在学校的微服务单位里用应用链接地址建自建应用。服务地址填 Casdoor 的回调地址：",
+      },
+      {
+        title: "查看 APP ID 和 APP KEY",
+        text: "应用建好后在开放平台查看它的 **APP ID** 和 **APP KEY**。在 Casdoor 里安装时，Client ID 填 APP ID，Client secret 填 APP KEY。",
+      },
+    ],
+    tips: ["超星要求授权时账号已经登录学习通，没登录会返回错误 10013，所以最适合从学习通、超星微服务平台里点进来的场景。", "Casdoor 用学习通的用户 ID（`uid`）关联账号，显示名取姓名。学工号在不同学校可能重复，所以没有用作用户名。", "这个集成是按超星公开的接口文档写的，还没有用真实应用走通过；遇到问题请到 GitHub 的 casdoor/casdoor 提 issue。"],
+    sources: ["超星微服务开放平台：对接流程", "应用方获取认证 code 码", "应用方获取授权 access_token", "获取用户信息接口"],
   },
   civic: {
     description: "朴素且无障碍，如公共服务网站：黑色页眉配蓝色条纹、无卡片、大号粗体标签、粗边框输入框、黄色聚焦环和实心按钮。仅使用 CSS，因此组织管理员即可安装。",
@@ -231,6 +275,32 @@ export const GUIDE_ZH: Record<string, GuideTranslation> = {
   },
   "keycloak-migration": {
     description: "通过 Keycloak 的 realm 导出将 realm 迁移到 Casdoor：用户及其 ID、密码哈希、验证器应用和社交账号绑定、用户组、OpenID Connect 客户端及其 client ID 和密钥、realm 角色与客户端角色，以及签名密钥，使应用程序无需改动即可继续工作。",
+    headline: "将 Keycloak realm 迁移到 Casdoor",
+    summary: "使用 `kc.sh` 导出 realm，将文件上传到 Casdoor 迁移，并在应用前预览将要添加的内容。用户保留其 ID（即令牌中的 `sub`），并使用其 Keycloak 密码登录；客户端保留其 client ID 和 secret；realm 的签名密钥连同其 key ID 一起迁移，使令牌以及校验这些令牌的应用继续工作。",
+    steps: [
+      {
+        title: "导出 realm",
+        text: "在 Keycloak 服务器上运行 `kc.sh export --dir /tmp/export --realm <realm> --users realm_file`。对于用户较多的 realm，`--users different_files --users-per-file 5000` 会将其写入多个文件，这些文件可以一起上传。管理控制台的部分导出不含用户且隐藏 client secret，因此请使用 `kc.sh`。",
+      },
+      {
+        title: "安装 Keycloak Migration",
+        text: "在 Casdoor 的 **集成市场** 页面中，将 Keycloak Migration 安装到 realm 要迁入的组织。",
+      },
+      {
+        title: "创建迁移",
+        text: "在 **管理 > 迁移** 下为该组织添加迁移，操作选择 Keycloak Migration 并上传导出文件。如果文件包含多个 realm，请将 metadata 设置为要导入的 realm。",
+      },
+      {
+        title: "预览并应用",
+        text: "点击 **预览** 查看将添加多少个证书、用户组、应用、用户和角色，哪些已存在以及哪些无法导入及原因，然后点击 **应用**。之后再次应用只会添加新增内容，**撤销** 会删除迁移添加的所有内容。",
+      },
+      {
+        title: "切换应用",
+        text: "将应用的 issuer 或发现 URL 指向 Casdoor。导入的应用会以该 realm 的密钥及其 Keycloak key ID 签发令牌并使用标准 JWT 格式，报告中列出的身份提供商需要作为应用的提供商添加到 Casdoor。",
+      },
+    ],
+    tips: ["Keycloak 密码使用 PBKDF2 或 Argon2 的用户可像以前一样登录，Casdoor 会在其首次登录时按自己的方式重新哈希。", "在 Keycloak 中注册的验证器应用继续可用，用户无需重新扫描二维码。", "来自 LDAP 用户联邦的用户在导出中没有密码：请改为将 LDAP 服务器添加到 Casdoor。"],
+    sources: ["Keycloak：导入和导出 realm", "Keycloak：密码哈希"],
   },
   material: {
     description: "柔和灰色页面上的一张带大圆角的白色卡片，56px 描边输入框，右侧是胶囊形按钮，秉承 Material Design 的风格。纯 CSS，因此组织管理员即可安装。",
@@ -267,6 +337,32 @@ export const GUIDE_ZH: Record<string, GuideTranslation> = {
   },
   "okta-migration": {
     description: "通过 Okta API 将 Okta 组织迁移到 Casdoor：用户及其 Okta 用户 ID 和资料、用户组及其成员，以及 OpenID Connect 应用及其 client ID 和密钥。Okta 从不导出密码哈希，因此 Casdoor 会在用户首次登录时向 Okta 校验其密码，校验通过后再将其保存。",
+    headline: "将 Okta 组织迁移到 Casdoor",
+    summary: "Casdoor 使用 API 令牌通过 Okta API 读取组织，并在应用前预览将要添加的内容。用户保留其 Okta 用户 ID（即令牌中的 `sub`）和资料；用户组保留其成员；OpenID Connect 应用保留其 client ID 和 secret。Okta 从不导出密码哈希，因此每个用户首次登录时 Casdoor 会向 Okta 校验密码然后再保存：在用户完成首次登录之前请保持 Okta 运行。",
+    steps: [
+      {
+        title: "创建 API 令牌",
+        text: "在 Okta Admin Console 中，打开 **Security > API > Tokens** 并点击 **Create token**。请以超级管理员身份创建，或使用能读取用户、用户组和应用的管理员身份：只有超级管理员的令牌会返回应用的 client secret。复制该令牌。",
+      },
+      {
+        title: "安装 Okta Migration",
+        text: "在 Casdoor 的 **集成市场** 页面中，将 Okta Migration 安装到 Okta 组织要迁入的组织。",
+      },
+      {
+        title: "创建迁移",
+        text: "在 **管理 > 迁移** 下为该组织添加迁移，操作选择 Okta Migration，将 host 设为 Okta 组织的域名，将 client secret 设为 API 令牌。client ID 留空。",
+      },
+      {
+        title: "预览并应用",
+        text: "点击 **测试连接** 和 **预览** 查看将添加的内容以及无法导入的内容，然后点击 **应用**。之后再次应用只会添加新增内容，**撤销** 会删除迁移添加的所有内容。",
+      },
+      {
+        title: "切换应用",
+        text: "将应用的 issuer 或发现 URL 指向 Casdoor，同时保留其 client ID 和 secret。在用户至少登录 Casdoor 一次之前，请保留 Okta 组织和迁移，因为在此之前的密码都会向 Okta 校验。",
+      },
+    ],
+    tips: ["用户以其 Okta 登录名命名（通常就是邮箱），并像以前一样使用该登录名登录。", "通过 Active Directory 或 LDAP 登录 Okta 的用户同样保留其密码，只要 Okta 仍能访问该目录。", "Okta 不会导出其签名密钥或 MFA 因素：切换后用户需要重新登录，启用了 MFA 的用户需重新注册。"],
+    sources: ["Okta API：用户", "Okta：创建 API 令牌"],
   },
   "open-webui": {
     description: "通过 OpenID Connect 为 Open WebUI 配置 Casdoor 单点登录：OAuth 环境变量、注册，以及从 Casdoor 群组同步群组。",
@@ -337,6 +433,28 @@ export const GUIDE_ZH: Record<string, GuideTranslation> = {
   },
   revolut: {
     description: "通过 Revolut Merchant API，在 Revolut 的托管结账页面上，为 Casdoor 的产品和套餐收取银行卡、Apple Pay、Google Pay 和 Revolut Pay 付款。",
+    headline: "使用 Revolut 收款",
+    summary: "通过 Revolut Business 销售 Casdoor 产品和订阅套餐：付款人在 Revolut 的托管结账页面上使用银行卡、Apple Pay、Google Pay 或 Revolut Pay 付款，Revolut 完成后 Casdoor 会将订单标记为已支付。",
+    steps: [
+      {
+        title: "获取 secret API 密钥",
+        text: "在 Revolut Business 账户中按 Revolut 的 **Generate API keys** 指南生成 Merchant API 密钥，并复制 **Secret key**；不需要公钥。如果想先试用，请在 Revolut Business 沙箱中执行相同操作并改为复制沙箱 secret key。",
+      },
+      {
+        title: "从集成市场安装 Revolut",
+        text: "在 Casdoor 的 **集成市场** 页面中安装 Revolut，并将 secret key 填入 client secret。Casdoor 会添加一个同名的 **Plugin** 类型支付提供商。",
+      },
+      {
+        title: "测试时使用沙箱",
+        text: "在使用沙箱密钥期间，在提供商页面将 **Host** 设为 `sandbox-merchant.revolut.com`；切换到正式密钥后将其清空。",
+      },
+      {
+        title: "将提供商添加到产品",
+        text: "编辑产品，将 Revolut 提供商添加到其 **Payment providers**，然后购买一次以确认能进入 Revolut 的结账页面。",
+      },
+    ],
+    tips: ["价格会以产品货币的最小单位（例如分）发送给 Revolut，因此请将产品货币设置为你的 Revolut Business 账户接受的币种。", "Revolut 只会在付款成功后把付款人送回 Casdoor，并拒绝 localhost 或 IP 地址作为返回地址，因此请在带域名的 Casdoor 上测试。"],
+    sources: ["Revolut Merchant API 参考", "Revolut：生成 API 密钥"],
   },
   sketch: {
     description: "像在横格笔记本纸上手绘而成：歪歪扭扭的墨水轮廓、手写字体、波浪下划线和马克笔涂色的按钮，整体略微倾斜。它从 Google Fonts 加载 Patrick Hand 字体。组织管理员可以安装。",
@@ -349,12 +467,78 @@ export const GUIDE_ZH: Record<string, GuideTranslation> = {
   },
   "stripe-identity": {
     description: "使用 Stripe Identity 验证用户的真实身份：用户在 Stripe 的页面上拍摄护照、身份证或驾照并自拍，Casdoor 会将证件号码和姓名与用户资料进行核对。",
+    headline: "使用 Stripe Identity 核验真实身份",
+    summary: "当用户在其资料页点击验证时，Casdoor 会将其跳转到 Stripe 的页面拍摄护照、身份证或驾照并自拍。用户返回后，Casdoor 会检查 Stripe 是否已核验该证件，并核对证件号码和姓名是否与用户填写的一致，然后将用户标记为已验证。支持 100 多个国家的证件。",
+    steps: [
+      {
+        title: "启用 Stripe Identity",
+        text: "在 Stripe Dashboard 中打开 **Identity** 并为账户启用。你可以先用测试模式密钥试用，测试模式不需要真实证件。",
+      },
+      {
+        title: "创建受限密钥",
+        text: "在 **Developers → API keys** 下创建一个受限密钥，授予 Identity verification sessions 的 **Write** 和 Identity verification reports 的 **Read** 权限，并允许其访问敏感的核验结果，以便 Casdoor 能够比对证件号码。secret key 也可以使用，但无法读取证件号码，因此只会比对姓名。",
+      },
+      {
+        title: "从集成市场安装 Stripe Identity",
+        text: "在 Casdoor 的 **集成市场** 页面中安装 Stripe Identity，并将密钥填入 client secret；client ID 不使用。Casdoor 会添加一个同名的 **Plugin** 类型 ID Verification 提供商。如果用户在尚无任何 ID Verification 提供商时尝试验证，Casdoor 会自动安装它并提醒管理员填写密钥。",
+      },
+      {
+        title: "验证用户",
+        text: "将该提供商添加到应用的 **Providers**。用户在资料页填写证件类型、证件号码和真实姓名后点击 **Verify**；Stripe 完成后会返回资料页。",
+      },
+    ],
+    tips: ["Stripe 会为每个完成的核验会话收费，无论是否通过。请查看你所在国家/地区的 Stripe Identity 定价。", "另一种文字系统的姓名（例如中文字符与护照上的拼音姓名）无法比对，因此由证件号码决定结果；如果使用无法读取号码的密钥，这类用户将无法通过验证，系统会提示管理员更换密钥。", "如果用户返回时 Stripe 仍在处理照片，资料页会给出提示；稍后再次点击 Verify 会获取结果而无需重新开始。"],
+    sources: ["Stripe Identity：核验会话", "Stripe API：VerificationSession"],
   },
   "tencent-idcard-verification": {
     description: "用腾讯云人脸核身的身份证二要素核验（IdCardVerification）核对用户填写的身份证号和姓名是否一致，用于 Casdoor 的实名认证。",
+    headline: "用腾讯云身份证二要素核验做实名认证",
+    summary: "用户在 Casdoor 里做实名认证时，插件调腾讯云 IdCardVerification 接口核对身份证号、姓名。一致才通过，不一致时把原因告诉用户。只支持中国居民身份证。",
+    steps: [
+      {
+        title: "开通人脸核身",
+        text: "在腾讯云控制台开通 **人脸核身** 服务。核验接口按次计费，开通后确认账户已有资源包或已开通后付费。",
+      },
+      {
+        title: "建 API 密钥",
+        text: "在“访问管理 → 用户”里新建一个只用于 API 的子用户，只关联人脸核身（FaceID）的预设策略，再在“API 密钥”里给它建一对 **SecretId** 和 **SecretKey**。不要用主账号密钥。",
+      },
+      {
+        title: "安装插件",
+        text: "在 Casdoor 组织的“集成市场”里安装 **腾讯云身份证二要素核验**。核验出错时 Casdoor 也会自动装上它并提醒管理员填写密钥。",
+      },
+      {
+        title: "填写密钥",
+        text: "打开新建的 ID Verification 类身份源（类型 Plugin），按下表填写后保存。",
+      },
+    ],
+    tips: ["只支持中国居民身份证，用户的证件类型选了护照、驾照时直接提示不支持，不调接口。", "腾讯云只对“一致”和“不一致”两种结果收费，身份证号或姓名格式不对、证件库没有记录、服务升级、超出每日次数都不收费。", "服务繁忙、超出每日次数、密钥无效这类接口调用失败会作为错误返回，用户可以稍后重试，不算核验不通过。"],
+    sources: ["腾讯云人脸核身：身份证二要素核验（IdCardVerification）", "腾讯云 API 3.0：签名方法 v3"],
   },
   "tencent-phone-verification": {
     description: "用腾讯云人脸核身的手机号三要素核验（PhoneVerification）核对用户的手机号、姓名、身份证号在运营商登记的是否一致，用于 Casdoor 的实名认证。",
+    headline: "用腾讯云手机号三要素核验做实名认证",
+    summary: "用户在 Casdoor 里做实名认证时，插件调腾讯云 PhoneVerification 接口核对身份证号、姓名和手机号。一致才通过，不一致时把原因告诉用户。只支持中国居民身份证。",
+    steps: [
+      {
+        title: "开通人脸核身",
+        text: "在腾讯云控制台开通 **人脸核身** 服务。核验接口按次计费，开通后确认账户已有资源包或已开通后付费。",
+      },
+      {
+        title: "建 API 密钥",
+        text: "在“访问管理 → 用户”里新建一个只用于 API 的子用户，只关联人脸核身（FaceID）的预设策略，再在“API 密钥”里给它建一对 **SecretId** 和 **SecretKey**。不要用主账号密钥。",
+      },
+      {
+        title: "安装插件",
+        text: "在 Casdoor 组织的“集成市场”里安装 **腾讯云手机号三要素核验**。核验出错时 Casdoor 也会自动装上它并提醒管理员填写密钥。",
+      },
+      {
+        title: "填写密钥",
+        text: "打开新建的 ID Verification 类身份源（类型 Plugin），按下表填写后保存。",
+      },
+    ],
+    tips: ["只支持中国居民身份证，用户的证件类型选了护照、驾照时直接提示不支持，不调接口。", "腾讯云只对“一致”和“不一致”两种结果收费，号码、证件号、姓名不合法，没有记录，服务繁忙，超出每日次数，暂不支持的号段都不收费。", "服务繁忙、超出每日次数、密钥无效这类接口调用失败会作为错误返回，用户可以稍后重试，不算核验不通过。"],
+    sources: ["腾讯云人脸核身：手机号三要素核验（PhoneVerification）", "腾讯云 API 3.0：签名方法 v3"],
   },
   terminal: {
     description: "一块老式荧光屏：发光的等宽字体文字、带轻微闪烁的扫描线、闪烁的提示符，以及看起来像 shell 的输入框。仅包含 CSS，因此组织管理员可以安装。",
@@ -378,6 +562,28 @@ export const GUIDE_ZH: Record<string, GuideTranslation> = {
   },
   vonage: {
     description: "通过 Vonage SMS API（原 Nexmo）以短信方式发送注册、登录和 MFA 验证码。",
+    headline: "使用 Vonage 发送验证码",
+    summary: "使用你的 Vonage 账户发送 Casdoor 在用户注册、验证码登录、重置密码或将短信作为第二因素时发出的验证码。Casdoor 通过 Vonage SMS API 发送每条消息，并在消息被拒绝时报告 Vonage 的错误。",
+    steps: [
+      {
+        title: "获取 API key 和 secret",
+        text: "登录 Vonage API Dashboard，复制仪表盘顶部显示的 **API key** 和 **API secret**。",
+      },
+      {
+        title: "从集成市场安装 Vonage",
+        text: "在 Casdoor 的 **集成市场** 页面中安装 Vonage，将 API key 填入 client ID，将 API secret 填入 client secret。Casdoor 会添加一个同名的 **Plugin** 类型 SMS 提供商。",
+      },
+      {
+        title: "设置发送方和短信内容",
+        text: "在提供商页面将 **Sign Name** 设为发送方：可以是你从 Vonage 租用的号码，或在目的国家/地区允许时最多 11 位字母和数字的字母数字发送方 ID。**Template code** 是消息文本，用 `%s` 表示验证码的位置；留空则使用下面的默认值。",
+      },
+      {
+        title: "发送测试消息",
+        text: "在提供商页面的 **SMS Test** 旁输入你自己的手机号并发送一条测试消息，然后将该提供商添加到应用的 **Providers**，并配置所需规则，例如注册、登录或 MFA。",
+      },
+    ],
+    tips: ["试用版 Vonage 账户只能向你在仪表盘中添加的测试号码发送；充值后才能向任意号码发送。", "一些国家/地区（如美国和加拿大）不接受字母数字发送方 ID，还有一些要求先注册发送方或模板。在向这些地区发送前，请查看 Vonage 的国家/地区功能说明。", "包含 GSM 字母表以外字符（例如中文或 emoji）的短信会以 unicode 发送，每条消息可容纳的字符会更少。"],
+    sources: ["Vonage SMS API 参考", "Vonage SMS API 概览"],
   },
   waves: {
     description: "友好而圆润：三层你所选颜色的波浪沿浅色页面底部滚动，柔和的白色卡片下有药丸形输入框和圆润字体。波浪由 CSS 本身绘制；Nunito 字体来自 Google Fonts。组织管理员可以安装。",
