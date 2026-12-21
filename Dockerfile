@@ -9,6 +9,14 @@ RUN yarn install --frozen-lockfile --network-timeout 1000000
 COPY ./web .
 RUN NODE_OPTIONS="--max-old-space-size=4096" yarn run build
 
+FROM --platform=$BUILDPLATFORM alpine:latest AS STATIC
+# Static assets (img/, flag-icons/, casdoor/models, site/casdoor) from
+# https://github.com/casdoor/static, served by Casdoor itself from web/build
+# so the image needs no CDN (cdn.casbin.org) at runtime.
+RUN apk add --no-cache git \
+    && git clone --depth 1 https://github.com/casdoor/static.git /static \
+    && rm -rf /static/.git
+
 FROM --platform=$BUILDPLATFORM golang:1.26.10 AS BACK
 WORKDIR /go/src/casdoor
 # The release tag, read by build.sh; without it build.sh takes the nearest tag
@@ -48,6 +56,11 @@ COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/server_${BUILDX_ARCH} ./ser
 COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/swagger ./swagger
 COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/conf/app.conf ./conf/app.conf
 COPY --from=FRONT --chown=$USER:$USER /web/build ./web/build
+COPY --from=STATIC --chown=$USER:$USER /static/img ./web/build/img
+COPY --from=STATIC --chown=$USER:$USER /static/flag-icons ./web/build/flag-icons
+COPY --from=STATIC --chown=$USER:$USER /static/casdoor ./web/build/casdoor
+COPY --from=STATIC --chown=$USER:$USER /static/site/casdoor ./web/build/site/casdoor
+ENV staticBaseUrl=""
 COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/LICENSE ./LICENSE
 COPY --from=BACK --chown=$USER:$USER /go/src/casdoor/ee/LICENSE ./ee/LICENSE
 
@@ -72,6 +85,11 @@ COPY --from=BACK /go/src/casdoor/swagger ./swagger
 COPY --from=BACK /go/src/casdoor/docker-entrypoint.sh /docker-entrypoint.sh
 COPY --from=BACK /go/src/casdoor/conf/app.conf ./conf/app.conf
 COPY --from=FRONT /web/build ./web/build
+COPY --from=STATIC /static/img ./web/build/img
+COPY --from=STATIC /static/flag-icons ./web/build/flag-icons
+COPY --from=STATIC /static/casdoor ./web/build/casdoor
+COPY --from=STATIC /static/site/casdoor ./web/build/site/casdoor
+ENV staticBaseUrl=""
 COPY --from=BACK /go/src/casdoor/LICENSE ./LICENSE
 COPY --from=BACK /go/src/casdoor/ee/LICENSE ./ee/LICENSE
 
