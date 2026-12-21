@@ -49,7 +49,6 @@ var (
 	CheckSmsVolumeHook                    func(organization *Organization)
 	AddChainedRecordHook                  func(record *Record) (int64, error)
 	ConsumePushChallengeHook              func(id string, provider string, receiver string) error
-	CheckProviderEditionHook              func(provider *Provider) error
 	MergePaidIntegrationsHook             func(index *MarketplaceIndex)
 	NewPluginSyncerProviderHook           func(syncer *Syncer) SyncerProvider
 	GetUserByWechatUnionIdHook            func(owner string, unionId string) (*User, error)
@@ -195,13 +194,6 @@ func consumePushChallenge(id string, provider string, receiver string) error {
 		return errEnterpriseFeatures
 	}
 	return ConsumePushChallengeHook(id, provider, receiver)
-}
-
-func CheckProviderEdition(provider *Provider) error {
-	if CheckProviderEditionHook == nil {
-		return nil
-	}
-	return CheckProviderEditionHook(provider)
 }
 
 func mergePaidIntegrations(index *MarketplaceIndex) {

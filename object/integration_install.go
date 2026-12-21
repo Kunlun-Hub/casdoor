@@ -839,12 +839,6 @@ func installActionIntegration(integration *Integration, bundle *IntegrationBundl
 	integration.Kind = file.Kind
 	integration.Wasm = module
 
-	// the provider below is checked against the edition of the integration, which is saved only after it
-	if integration.LicenseId != "" && bundle.Manifest != nil && bundle.Manifest.Edition != "" {
-		installingActionEditions.Store(integration.GetId(), bundle.Manifest.Edition)
-		defer installingActionEditions.Delete(integration.GetId())
-	}
-
 	if file.Script != "" {
 		var script []byte
 		script, err = bundle.Fetch(file.Script)
@@ -905,25 +899,6 @@ func GetActionScript(owner string, name string) (string, error) {
 		return "", err
 	}
 	return integration.Script, nil
-}
-
-// the editions of the paid actions being installed, by integration ID
-var installingActionEditions sync.Map
-
-// GetActionEdition returns the edition a paid action downloaded with the license was published for, "" for any other
-func GetActionEdition(owner string, name string) (string, error) {
-	if value, ok := installingActionEditions.Load(util.GetId(owner, name)); ok {
-		return value.(string), nil
-	}
-	integration, err := getIntegration(owner, name)
-	if err != nil || integration == nil || integration.LicenseId == "" {
-		return "", err
-	}
-	bundle := &IntegrationBundle{}
-	if err = json.Unmarshal([]byte(integration.Bundle), bundle); err != nil || bundle.Manifest == nil {
-		return "", err
-	}
-	return bundle.Manifest.Edition, nil
 }
 
 // getActionModule returns the module and allowed hosts of the action a provider of type Plugin runs.

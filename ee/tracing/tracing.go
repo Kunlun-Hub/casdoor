@@ -5,8 +5,8 @@
 // ee/LICENSE.
 
 // Package tracing exports the traces of Casdoor's own requests to an OpenTelemetry collector (SkyWalking, Jaeger,
-// Alibaba Cloud ARMS and others take OTLP over HTTP). It needs a commercial edition license and the
-// "otelEndpoint" config item, e.g. http://localhost:4318.
+// Alibaba Cloud ARMS and others take OTLP over HTTP). It is turned on by the "otelEndpoint"
+// config item, e.g. http://localhost:4318.
 package tracing
 
 import (
@@ -17,7 +17,6 @@ import (
 
 	"github.com/beego/beego/v2/core/logs"
 	"github.com/casdoor/casdoor/conf"
-	"github.com/casdoor/casdoor/edition"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
@@ -40,14 +39,10 @@ func Enabled() bool {
 	return enabled
 }
 
-// Init starts the exporter when "otelEndpoint" is set and the license allows it
+// Init starts the exporter when "otelEndpoint" is set
 func Init() {
 	endpoint := strings.TrimSpace(conf.GetConfigString("otelEndpoint"))
 	if endpoint == "" {
-		return
-	}
-	if err := edition.Require(edition.Commercial, edition.FeatureTracing); err != nil {
-		logs.Warn("tracing is off: %s", err.Error())
 		return
 	}
 

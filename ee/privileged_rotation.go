@@ -24,7 +24,6 @@ import (
 	"unicode/utf16"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-ldap/ldap/v3"
@@ -167,9 +166,6 @@ func RotatePrivilegedAccount(account *PrivilegedAccount, trigger string) error {
 }
 
 func rotatePrivilegedAccount(account *PrivilegedAccount) error {
-	if err := edition.Require(edition.Enterprise, edition.FeaturePam); err != nil {
-		return err
-	}
 	if !account.canRotate() {
 		return fmt.Errorf("passwords of the type: %s cannot be rotated by Casdoor", account.Type)
 	}

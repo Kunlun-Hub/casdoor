@@ -148,33 +148,7 @@
     "unsupported password type: %s": "Tipo de senha não suportado: %s"
   },
   "edition": {
-    "Access reviews": "Revisões de acesso",
-    "Account governance": "Governança de contas",
-    "Attribute-based access control (ABAC)": "Controle de acesso baseado em atributos (ABAC)",
-    "CEF and LEEF audit log formats": "Formatos de log de auditoria CEF e LEEF",
-    "Chinese SM cryptographic algorithms": "Algoritmos criptográficos chineses (SM2, SM3, SM4)",
-    "Exclusive sign-in": "Login exclusivo",
-    "Form autofill": "Preenchimento automático de formulários",
-    "Hardware OTP token import": "Importação de tokens OTP de hardware",
-    "Hardware security module": "Módulo de segurança de hardware",
-    "ID-JAG": "ID-JAG",
-    "Identity provider plugins": "Plugins de provedores de identidade",
-    "Keycloak syncer": "Sincronizador do Keycloak",
-    "MCP gateway": "Gateway MCP",
-    "MCP management tools": "Ferramentas de gestão MCP",
-    "MLPS compliance checklist": "Checklist de conformidade MLPS",
-    "Mobile one-click login": "Login com um clique pelo número do celular",
-    "OpenTelemetry tracing": "Rastreamento OpenTelemetry",
-    "Paid integrations": "Integrações pagas",
-    "Post-quantum key migration": "Post-quantum key migration",
-    "Privileged account management": "Gestão de contas privilegiadas",
-    "Provisioning to legacy databases": "Provisionamento para bancos de dados legados",
-    "Push notification MFA": "MFA por notificação push",
-    "Rollback of agent changes": "Reversão de alterações de agentes",
-    "SCIM provisioning": "Provisionamento SCIM",
-    "Security dashboard and reports": "Painel de segurança e relatórios",
-    "Signing key rotation": "Rotação da chave de assinatura",
-    "Trusted organizations": "Organizações confiáveis"
+    "Paid integrations": "Integrações pagas"
   },
   "enforcer": {
     "the adapter: %s is not found": "O adaptador: %s não foi encontrado"

@@ -48,7 +48,6 @@ func init() {
 	object.CheckSmsVolumeHook = checkSmsVolume
 	object.AddChainedRecordHook = addChainedRecord
 	object.ConsumePushChallengeHook = consumePushChallenge
-	object.CheckProviderEditionHook = CheckProviderEdition
 	object.MergePaidIntegrationsHook = mergePaidIntegrations
 	object.NewPluginSyncerProviderHook = func(syncer *object.Syncer) object.SyncerProvider {
 		return &PluginSyncerProvider{Syncer: syncer}

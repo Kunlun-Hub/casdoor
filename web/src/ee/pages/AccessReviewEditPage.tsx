@@ -10,7 +10,6 @@ import {useParams} from "react-router-dom";
 import {Button} from "@/components/ui/button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
 import {ConfirmButton} from "@/components/common/ConfirmButton";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {SimpleEditPage, type EditField} from "@/components/crud/SimpleEditPage";
 import {AccessReviewItemTable} from "@/ee/components/access-review/AccessReviewItemTable";
 import {AccessReviewStateBadge} from "@/ee/pages/AccessReviewListPage";
@@ -245,7 +244,6 @@ export default function AccessReviewEditPage() {
     >
       {(ctx) => (
         <>
-          <EditionNotice edition="Enterprise" />
           {ctx.mode === "add" ? null : <RoundPanel review={ctx.record} onChanged={ctx.reload} />}
         </>
       )}

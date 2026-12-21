@@ -11,7 +11,6 @@ import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {Switch} from "@/components/ui/switch";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {MultiSelect} from "@/components/common/MultiSelect";
 import {SelectField} from "@/components/common/SelectField";
 import {FormRow} from "@/components/crud/FormRow";
@@ -193,7 +192,6 @@ export function ApplicationProvisioningTab({application, updateField, mode}: {ap
   return (
     <>
       <div className="col-span-full">
-        <EditionNotice edition={type === "Database" ? "Enterprise" : "Commercial"} />
         <p className="text-xs text-muted-foreground">
           {i18next.t("application:Casdoor creates the accounts of the users in the system behind the application, updates them when the users change, and disables or deletes them when the users leave, are forbidden or are no longer in the chosen groups. Failed pushes are retried, and a full sync reconciles every account")}
         </p>

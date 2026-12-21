@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -59,11 +58,6 @@ func CheckProvisioningConfig(application *object.Application) error {
 	config := application.Provisioning
 	if !config.IsActive() {
 		return nil
-	}
-
-	required, feature := config.GetFeature()
-	if err := edition.Require(required, feature); err != nil {
-		return err
 	}
 
 	switch config.Type {
@@ -209,11 +203,6 @@ func ReconcileProvisioning(application *object.Application) (int, error) {
 	if !config.IsActive() {
 		return 0, fmt.Errorf("the provisioning of the application: %s is not enabled", application.Name)
 	}
-	required, feature := config.GetFeature()
-	if err := edition.Require(required, feature); err != nil {
-		return 0, err
-	}
-
 	queued := map[string]bool{}
 	users := []*object.User{}
 	err := object.GetOrmer().Engine.Cols("owner", "name", "id").Where("owner = ?", application.Organization).Find(&users)
@@ -324,10 +313,6 @@ func TestProvisioning(application *object.Application) error {
 	if application.Provisioning == nil {
 		return fmt.Errorf("the provisioning of the application: %s is not set", application.Name)
 	}
-	required, feature := application.Provisioning.GetFeature()
-	if err := edition.Require(required, feature); err != nil {
-		return err
-	}
 	target, err := getProvisioningTarget(application)
 	if err != nil {
 		return err
@@ -344,11 +329,6 @@ func processProvisioningTask(task *ProvisioningTask) (string, error) {
 	if application == nil || !application.Provisioning.IsActive() {
 		return "Skip", nil
 	}
-	required, feature := application.Provisioning.GetFeature()
-	if err = edition.Require(required, feature); err != nil {
-		return "", err
-	}
-
 	user, err := object.GetUserByUserId(task.Organization, task.UserId)
 	if err != nil {
 		return "", err
@@ -479,10 +459,6 @@ func runScheduledReconciliations() {
 			isDue = err != nil || time.Since(lastSyncTime) >= time.Duration(config.SyncIntervalMinutes)*time.Minute
 		}
 		if !isRequested && !isDue {
-			continue
-		}
-		required, feature := config.GetFeature()
-		if !edition.Allows(required, feature) {
 			continue
 		}
 		if _, err = ReconcileProvisioning(application); err != nil {

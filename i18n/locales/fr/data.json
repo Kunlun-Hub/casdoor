@@ -148,33 +148,7 @@
     "unsupported password type: %s": "Type de mot de passe non pris en charge : %s"
   },
   "edition": {
-    "Access reviews": "Revues des accès",
-    "Account governance": "Gouvernance des comptes",
-    "Attribute-based access control (ABAC)": "Contrôle d'accès basé sur les attributs (ABAC)",
-    "CEF and LEEF audit log formats": "Formats de journaux d'audit CEF et LEEF",
-    "Chinese SM cryptographic algorithms": "Algorithmes cryptographiques chinois (SM2, SM3, SM4)",
-    "Exclusive sign-in": "Connexion exclusive",
-    "Form autofill": "Remplissage automatique des formulaires",
-    "Hardware OTP token import": "Importation de jetons OTP matériels",
-    "Hardware security module": "Module de sécurité matériel",
-    "ID-JAG": "ID-JAG",
-    "Identity provider plugins": "Plugins de fournisseurs d'identité",
-    "Keycloak syncer": "Synchroniseur Keycloak",
-    "MCP gateway": "Passerelle MCP",
-    "MCP management tools": "Outils de gestion MCP",
-    "MLPS compliance checklist": "Liste de contrôle de conformité MLPS",
-    "Mobile one-click login": "Connexion en un clic par numéro mobile",
-    "OpenTelemetry tracing": "Traçage OpenTelemetry",
-    "Paid integrations": "Intégrations payantes",
-    "Post-quantum key migration": "Post-quantum key migration",
-    "Privileged account management": "Gestion des comptes à privilèges",
-    "Provisioning to legacy databases": "Provisionnement vers des bases existantes",
-    "Push notification MFA": "MFA par notification push",
-    "Rollback of agent changes": "Annulation des modifications des agents",
-    "SCIM provisioning": "Provisionnement SCIM",
-    "Security dashboard and reports": "Tableau de bord et rapports de sécurité",
-    "Signing key rotation": "Rotation de la clé de signature",
-    "Trusted organizations": "Organisations de confiance"
+    "Paid integrations": "Intégrations payantes"
   },
   "enforcer": {
     "the adapter: %s is not found": "l'adaptateur : %s est introuvable"

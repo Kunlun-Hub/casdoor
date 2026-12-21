@@ -27,7 +27,7 @@ export async function runPluginSignIn(application: any, provider: any, method: s
   try {
     module = await import(/* @vite-ignore */ `${Setting.ServerUrl}/api/get-plugin-script?${query}`);
   } catch {
-    // the API answers with a JSON error, such as a missing license, which a module import can't read
+    // the API answers with a JSON error, which a module import can't read
     const res = await fetch(`${Setting.ServerUrl}/api/get-plugin-script?${query}`, {credentials: "include", headers: {"Accept-Language": Setting.getAcceptLanguage()}})
       .then((r) => r.json())
       .catch(() => null);

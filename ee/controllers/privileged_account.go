@@ -11,19 +11,10 @@ import (
 
 	"github.com/beego/beego/v2/core/utils/pagination"
 	"github.com/casdoor/casdoor/controllers"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
-
-func (c *ApiController) requirePamLicense() bool {
-	if err := edition.Require(edition.Enterprise, edition.FeaturePam); err != nil {
-		c.ResponseError(err.Error())
-		return false
-	}
-	return true
-}
 
 // requirePamAdmin checks that the current user administers the organization, an empty one stands for all of them in
 // the lists of a global admin
@@ -108,9 +99,6 @@ func (c *ApiController) GetPrivilegedAccount() {
 // @Success 200 {object} controllers.Response The Response object
 // @router /add-privileged-account [post]
 func (c *ApiController) AddPrivilegedAccount() {
-	if !c.requirePamLicense() {
-		return
-	}
 	var account ee.PrivilegedAccount
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &account); err != nil {
 		c.ResponseError(err.Error())
@@ -139,9 +127,6 @@ func (c *ApiController) AddPrivilegedAccount() {
 // @Success 200 {object} controllers.Response The Response object
 // @router /update-privileged-account [post]
 func (c *ApiController) UpdatePrivilegedAccount() {
-	if !c.requirePamLicense() {
-		return
-	}
 	id := c.Ctx.Input.Query("id")
 	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
 	if !c.requirePamAdmin(owner) {
@@ -173,9 +158,6 @@ func (c *ApiController) UpdatePrivilegedAccount() {
 // @Success 200 {object} controllers.Response The Response object
 // @router /delete-privileged-account [post]
 func (c *ApiController) DeletePrivilegedAccount() {
-	if !c.requirePamLicense() {
-		return
-	}
 	var account ee.PrivilegedAccount
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &account); err != nil {
 		c.ResponseError(err.Error())
@@ -197,9 +179,6 @@ func (c *ApiController) DeletePrivilegedAccount() {
 // @Success 200 {object} ee.PrivilegedAccount The Response object
 // @router /rotate-privileged-account [post]
 func (c *ApiController) RotatePrivilegedAccount() {
-	if !c.requirePamLicense() {
-		return
-	}
 	id := c.Ctx.Input.Query("id")
 	owner, _ := util.GetOwnerAndNameFromIdNoCheck(id)
 	if !c.requirePamAdmin(owner) {
@@ -273,10 +252,7 @@ func (c *ApiController) GetPrivilegedRequests() {
 
 // requirePamUser returns the signed-in user for the privileged access self-service, an application credential can't
 // act as a user here
-func (c *ApiController) requirePamUser(needLicense bool) (*object.User, bool) {
-	if needLicense && !c.requirePamLicense() {
-		return nil, false
-	}
+func (c *ApiController) requirePamUser() (*object.User, bool) {
 	userId, ok := c.RequireSignedIn()
 	if !ok {
 		return nil, false
@@ -304,7 +280,7 @@ func (c *ApiController) requirePamUser(needLicense bool) (*object.User, bool) {
 // @Success 200 {object} object.PamAccess The Response object
 // @router /get-privileged-access [get]
 func (c *ApiController) GetPrivilegedAccess() {
-	user, ok := c.requirePamUser(false)
+	user, ok := c.requirePamUser()
 	if !ok {
 		return
 	}
@@ -330,7 +306,7 @@ type privilegedAccessForm struct {
 // @Success 200 {object} ee.PrivilegedRequest The Response object
 // @router /request-privileged-access [post]
 func (c *ApiController) RequestPrivilegedAccess() {
-	user, ok := c.requirePamUser(true)
+	user, ok := c.requirePamUser()
 	if !ok {
 		return
 	}
@@ -352,7 +328,7 @@ type privilegedDecisionForm struct {
 }
 
 func (c *ApiController) decidePrivilegedRequest(approve bool) {
-	user, ok := c.requirePamUser(true)
+	user, ok := c.requirePamUser()
 	if !ok {
 		return
 	}
@@ -403,7 +379,7 @@ func (c *ApiController) RejectPrivilegedRequest() {
 // @Success 200 {object} ee.PrivilegedRequest The Response object
 // @router /cancel-privileged-request [post]
 func (c *ApiController) CancelPrivilegedRequest() {
-	user, ok := c.requirePamUser(true)
+	user, ok := c.requirePamUser()
 	if !ok {
 		return
 	}
@@ -423,7 +399,7 @@ func (c *ApiController) CancelPrivilegedRequest() {
 // @Success 200 {object} ee.PrivilegedRequest The Response object
 // @router /return-privileged-request [post]
 func (c *ApiController) ReturnPrivilegedRequest() {
-	user, ok := c.requirePamUser(true)
+	user, ok := c.requirePamUser()
 	if !ok {
 		return
 	}
@@ -449,7 +425,7 @@ type revealedPassword struct {
 // @Success 200 {object} controllers.revealedPassword The Response object
 // @router /reveal-privileged-password [post]
 func (c *ApiController) RevealPrivilegedPassword() {
-	user, ok := c.requirePamUser(true)
+	user, ok := c.requirePamUser()
 	if !ok {
 		return
 	}

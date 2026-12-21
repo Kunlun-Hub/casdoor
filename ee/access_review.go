@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -736,12 +735,8 @@ func GetReviewerItems(owner string, reviewer string, pendingOnly bool) ([]*Acces
 	return res, nil
 }
 
-// GetPendingReviewItemCount counts the undecided items of the running campaigns the user reviews, 0 without an
-// enterprise edition license
+// GetPendingReviewItemCount counts the undecided items of the running campaigns the user reviews
 func GetPendingReviewItemCount(owner string, reviewer string) (int64, error) {
-	if !edition.Has(edition.Enterprise) {
-		return 0, nil
-	}
 	reviews := []*AccessReview{}
 	err := object.GetOrmer().Engine.Cols("name", "round").Where("owner = ? and state = ?", owner, AccessReviewStateActive).Find(&reviews)
 	if err != nil {
@@ -921,9 +916,6 @@ func ExportAccessReviewCsv(review *AccessReview, round int) ([]byte, error) {
 
 // RunAccessReviewJob closes the rounds past their deadline and starts the next round of the recurring campaigns
 func RunAccessReviewJob() error {
-	if !edition.Has(edition.Enterprise) {
-		return nil
-	}
 	reviews := []*AccessReview{}
 	err := object.GetOrmer().Engine.Where("state = ? or (state = ? and next_start_time <> ?)", AccessReviewStateActive, AccessReviewStateCompleted, "").Find(&reviews)
 	if err != nil {

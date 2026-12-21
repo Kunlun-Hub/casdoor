@@ -271,7 +271,7 @@ func (c *ApiController) UpdateApplication() {
 		return
 	}
 
-	if err = object.CheckApplicationEdition(&application); err != nil {
+	if err = object.CheckProvisioningConfig(&application); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}
@@ -339,7 +339,7 @@ func (c *ApiController) AddApplication() {
 		return
 	}
 
-	if err = object.CheckApplicationEdition(&application); err != nil {
+	if err = object.CheckProvisioningConfig(&application); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}

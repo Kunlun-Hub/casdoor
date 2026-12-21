@@ -148,33 +148,7 @@
     "unsupported password type: %s": "desteklenmeyen şifre türü: %s"
   },
   "edition": {
-    "Access reviews": "Erişim gözden geçirmeleri",
-    "Account governance": "Hesap yönetişimi",
-    "Attribute-based access control (ABAC)": "Öznitelik tabanlı erişim denetimi (ABAC)",
-    "CEF and LEEF audit log formats": "CEF ve LEEF denetim günlüğü biçimleri",
-    "Chinese SM cryptographic algorithms": "Çin kriptografi algoritmaları (SM2, SM3, SM4)",
-    "Exclusive sign-in": "Özel oturum açma",
-    "Form autofill": "Form otomatik doldurma",
-    "Hardware OTP token import": "Donanım OTP belirteci içe aktarma",
-    "Hardware security module": "Donanım güvenlik modülü",
-    "ID-JAG": "ID-JAG",
-    "Identity provider plugins": "Kimlik sağlayıcı eklentileri",
-    "Keycloak syncer": "Keycloak eşitleyicisi",
-    "MCP gateway": "MCP ağ geçidi",
-    "MCP management tools": "MCP yönetim araçları",
-    "MLPS compliance checklist": "MLPS uyumluluk kontrol listesi",
-    "Mobile one-click login": "Cep numarasıyla tek tıkla giriş",
-    "OpenTelemetry tracing": "OpenTelemetry izleme",
-    "Paid integrations": "Ücretli entegrasyonlar",
-    "Post-quantum key migration": "Post-quantum key migration",
-    "Privileged account management": "Ayrıcalıklı hesap yönetimi",
-    "Provisioning to legacy databases": "Eski veritabanlarına hesap sağlama",
-    "Push notification MFA": "Anlık bildirimle MFA",
-    "Rollback of agent changes": "Ajan değişikliklerini geri alma",
-    "SCIM provisioning": "SCIM ile hesap sağlama",
-    "Security dashboard and reports": "Güvenlik panosu ve raporlar",
-    "Signing key rotation": "İmza anahtarı rotasyonu",
-    "Trusted organizations": "Güvenilen kuruluşlar"
+    "Paid integrations": "Ücretli entegrasyonlar"
   },
   "enforcer": {
     "the adapter: %s is not found": "bağdaştırıcı: %s bulunamadı"

@@ -148,33 +148,7 @@
     "unsupported password type: %s": "不支持的密码类型: %s"
   },
   "edition": {
-    "Access reviews": "定期权限复核",
-    "Account governance": "账号治理",
-    "Attribute-based access control (ABAC)": "基于属性的权限控制（ABAC）",
-    "CEF and LEEF audit log formats": "CEF、LEEF 格式的审计日志外发",
-    "Chinese SM cryptographic algorithms": "国密算法（SM2、SM3、SM4）",
-    "Exclusive sign-in": "互斥登录",
-    "Form autofill": "表单代填",
-    "Hardware OTP token import": "硬件令牌导入",
-    "Hardware security module": "密码机（HSM）",
-    "ID-JAG": "ID-JAG（智能体跨应用授权）",
-    "Identity provider plugins": "第三方登录插件",
-    "Keycloak syncer": "Keycloak 同步器",
-    "MCP gateway": "MCP 网关",
-    "MCP management tools": "MCP 管理工具",
-    "MLPS compliance checklist": "等保核查清单",
-    "Mobile one-click login": "本机号码一键登录",
-    "OpenTelemetry tracing": "OpenTelemetry 链路追踪",
-    "Paid integrations": "付费插件",
-    "Post-quantum key migration": "抗量子密钥迁移",
-    "Privileged account management": "特权账号管理",
-    "Provisioning to legacy databases": "向老系统数据库供应账号",
-    "Push notification MFA": "消息卡片确认登录",
-    "Rollback of agent changes": "回滚智能体的改动",
-    "SCIM provisioning": "SCIM 账号供应",
-    "Security dashboard and reports": "安全态势和报表",
-    "Signing key rotation": "签名密钥轮换",
-    "Trusted organizations": "可信组织"
+    "Paid integrations": "付费插件"
   },
   "enforcer": {
     "the adapter: %s is not found": "适配器: %s 未找到"

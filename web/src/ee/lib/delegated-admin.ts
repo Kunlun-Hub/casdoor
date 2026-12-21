@@ -18,7 +18,7 @@ export function getDelegatedAdmin(account: any): DelegatedAdminInfo | null {
   return account?.delegatedAdmin ?? null;
 }
 
-/** The account administers some groups or applications as a delegated admin and the license covers it. */
+/** The account administers some groups or applications as a delegated admin. */
 export function isDelegatedAdmin(account: any): boolean {
   return getDelegatedAdmin(account)?.active === true;
 }

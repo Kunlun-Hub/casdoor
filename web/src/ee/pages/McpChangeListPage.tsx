@@ -14,7 +14,6 @@ import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {Loading} from "@/components/common/Loading";
 import {ConfirmButton} from "@/components/common/ConfirmButton";
 import {SearchableSelect} from "@/components/common/SearchableSelect";
-import {EditionNotice, useEdition} from "@/components/common/EditionNotice";
 import {PageHeader} from "@/components/crud/PageHeader";
 import {McpRecordTable} from "@/ee/components/server/McpRecordTable";
 import {useAccount} from "@/hooks/use-account";
@@ -42,8 +41,6 @@ const actionVariant = (action: string) => (action === "Delete" ? "destructive" :
 
 /** What agents changed through Casdoor's own MCP server: who, with which tool, the fields before and after, and rolling a change back. */
 function ChangeTable({owner}: {owner: string}) {
-  const edition = useEdition();
-  const canRollback = edition === "Enterprise";
   const [changes, setChanges] = React.useState<any[] | null>(null);
   const [error, setError] = React.useState("");
   const [traceId, setTraceId] = React.useState("");
@@ -145,7 +142,6 @@ function ChangeTable({owner}: {owner: string}) {
                           <ConfirmButton
                             size="sm"
                             variant="outline"
-                            disabled={!canRollback}
                             title={i18next.t("server:Roll back this change") + "?"}
                             description={i18next.t("server:Roll back - Tooltip")}
                             confirmText={i18next.t("server:Roll back")}
@@ -158,7 +154,6 @@ function ChangeTable({owner}: {owner: string}) {
                               size="sm"
                               variant="ghost"
                               className="h-auto whitespace-normal px-2 text-left"
-                              disabled={!canRollback}
                               title={i18next.t("server:Roll back the whole call") + "?"}
                               description={i18next.t("server:Roll back - Tooltip")}
                               confirmText={i18next.t("server:Roll back")}
@@ -184,7 +179,6 @@ function ChangeTable({owner}: {owner: string}) {
           </Table>
         </div>
       )}
-      {canRollback ? null : <EditionNotice edition="Enterprise" message={i18next.t("server:Rolling back needs the enterprise edition")} />}
     </div>
   );
 }
@@ -208,7 +202,6 @@ export default function McpChangeListPage() {
         description={i18next.t("server:Agent changes - Tooltip")}
         actions={isGlobalAdmin ? <SearchableSelect className="w-60" value={owner} onChange={setOwner} options={organizations} /> : null}
       />
-      <EditionNotice edition="Commercial" />
       {owner ? (
         <Tabs defaultValue="changes">
           <TabsList className="mb-2 flex-wrap">

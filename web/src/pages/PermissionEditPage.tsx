@@ -2,7 +2,6 @@ import * as React from "react";
 import i18next from "i18next";
 import dayjs from "dayjs";
 import {useParams} from "react-router-dom";
-import {EditionNotice, useFeatureMissing} from "@/components/common/EditionNotice";
 import {SearchableSelect} from "@/components/common/SearchableSelect";
 import {EditableTable} from "@/components/crud/EditableTable";
 import {Input} from "@/components/ui/input";
@@ -45,7 +44,6 @@ const EXPIRE_PRESETS = [
 export default function PermissionEditPage() {
   const {organizationName = "", permissionName = ""} = useParams();
   const {account} = useAccount();
-  const abacMissing = useFeatureMissing("abac");
   const organizations = useOrganizationOptions();
   const users = useUserOptions(organizationName);
   const groups = useGroupOptions(organizationName);
@@ -210,9 +208,6 @@ export default function PermissionEditPage() {
           <p className="text-xs text-muted-foreground">
             {i18next.t("permission:The permission applies only to the calls whose arguments pass every condition. The argument is a dotted path in the tool arguments, and the value a comma-separated list that may use ${user.name}, ${user.owner}, ${user.groups}, ${user.groupNames}, ${user.affiliation} or ${user.properties.<key>} of the calling user")}
           </p>
-          {abacMissing && (ctx.record.conditions ?? []).length > 0 ? (
-            <EditionNotice message={i18next.t("permission:Argument conditions need a commercial or enterprise edition license")} />
-          ) : null}
         </div>
       ),
     },

@@ -11,7 +11,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/i18n"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -80,9 +79,6 @@ func getApplicationsSignedByCert(cert *object.Cert) ([]*object.Application, erro
 // and the applications signing with the cert switch their signing method, all in one transaction. With dryRun, only
 // the plan is returned.
 func MigrateCert(cert *object.Cert, toAlgorithm string, dryRun bool, lang string) (*CertMigration, error) {
-	if err := edition.Require(edition.Commercial, edition.FeaturePqcMigration); err != nil {
-		return nil, err
-	}
 	if cert.Type != "x509" {
 		return nil, fmt.Errorf(i18n.Translate(lang, "enterprise:Only the x509 certs that sign tokens can be migrated, the cert: %s is %s"), cert.GetId(), cert.Type)
 	}

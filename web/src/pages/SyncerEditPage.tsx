@@ -12,7 +12,6 @@ import {useCertOptions, useOrganizationOptions} from "@/hooks/use-options";
 import {getSyncerTableColumns} from "@/lib/syncer-columns";
 import * as SyncerBackend from "@/backend/SyncerBackend";
 import * as Setting from "@/lib/setting";
-import {EditionNotice, useEdition} from "@/components/common/EditionNotice";
 import {ActionSelect} from "@/components/common/ActionSelect";
 
 const TYPES = [
@@ -36,9 +35,6 @@ const SYNCER_TABLE_TYPES = ["string", "integer", "boolean"];
 const API_TYPES = [
   "WeCom", "Azure AD", "Google Workspace", "DingTalk", "Lark", "Okta", "SCIM", "AWS IAM", "Plugin",
 ];
-
-/** the types that need a commercial edition license */
-const COMMERCIAL_TYPES = ["Keycloak"];
 
 /** these have no host at all: the SDK knows the endpoint */
 const NO_HOST_TYPES = ["WeCom", "DingTalk", "Lark"];
@@ -100,7 +96,6 @@ export default function SyncerEditPage() {
   const {account} = useAccount();
   const organizations = useOrganizationOptions();
 
-  const edition = useEdition();
   const fields: EditField[] = [
     {
       type: "select",
@@ -142,13 +137,6 @@ export default function SyncerEditPage() {
       rows: 6,
       placeholder: "{}",
       when: (ctx) => ctx.record.type === "Plugin",
-    },
-    {
-      type: "custom",
-      name: "edition",
-      labelKey: "system:License",
-      when: (ctx) => COMMERCIAL_TYPES.includes(ctx.record.type) && edition === "Community",
-      render: () => <EditionNotice />,
     },
     {
       type: "select",

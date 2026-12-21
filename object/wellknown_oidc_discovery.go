@@ -24,7 +24,6 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor/conf"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-jose/go-jose/v4"
@@ -277,13 +276,7 @@ func GetOidcDiscovery(host string, applicationName string) OidcDiscovery {
 		AuthorizationDetailsTypesSupported:         authorizationDetailsTypes,
 	}
 
-	if !edition.Has(edition.Commercial) {
-		oidcDiscovery.GrantTypesSupported = util.DeleteVal(oidcDiscovery.GrantTypesSupported, MobileOneClickGrantType)
-		oidcDiscovery.AuthorizationGrantProfilesSupported = nil
-	}
-	if edition.Has(edition.Enterprise) {
-		oidcDiscovery.IdTokenSigningAlgValuesSupported = append(oidcDiscovery.IdTokenSigningAlgValuesSupported, gm.Alg)
-	}
+	oidcDiscovery.IdTokenSigningAlgValuesSupported = append(oidcDiscovery.IdTokenSigningAlgValuesSupported, gm.Alg)
 
 	return oidcDiscovery
 }

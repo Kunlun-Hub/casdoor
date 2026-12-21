@@ -39,34 +39,8 @@ const PricingUrl = "https://www.casdoor.com/pricing/self-hosted"
 
 // The features that need a license, as passed to Require. The API translates them by these names
 const (
-	FeatureExclusiveSignin  = "Exclusive sign-in"
-	FeatureMobileOneClick   = "Mobile one-click login"
-	FeatureIdJag            = "ID-JAG"
-	FeatureMcpGateway       = "MCP gateway"
-	FeatureKeycloakSyncer   = "Keycloak syncer"
-	FeatureKeyRotation      = "Signing key rotation"
-	FeaturePushMfa          = "Push notification MFA"
 	FeaturePaidIntegrations = "Paid integrations"
-	FeatureTracing          = "OpenTelemetry tracing"
-	FeatureAbac             = "Attribute-based access control (ABAC)"
-	FeatureGuomi            = "Chinese SM cryptographic algorithms"
-	FeatureSiemFormats      = "CEF and LEEF audit log formats"
-	FeatureGovernance       = "Account governance"
-	FeatureComplianceReport = "MLPS compliance checklist"
-	FeatureSecurityOverview = "Security dashboard and reports"
-	FeatureOtpTokenImport   = "Hardware OTP token import"
-	FeaturePluginIdp        = "Identity provider plugins"
-	FeatureFormFill         = "Form autofill"
-	FeatureHsm              = "Hardware security module"
-	FeaturePam              = "Privileged account management"
-	FeatureAccessReview     = "Access reviews"
-	FeatureMcpManagement    = "MCP management tools"
-	FeatureMcpRollback      = "Rollback of agent changes"
-	FeatureScimProvisioning = "SCIM provisioning"
-	FeatureDbProvisioning   = "Provisioning to legacy databases"
-	FeatureTrustedOrg       = "Trusted organizations"
 	FeatureCloudSignin      = "Casdoor Cloud console sign-in"
-	FeaturePqcMigration     = "Post-quantum key migration"
 )
 
 const (
@@ -89,8 +63,6 @@ func getKind() string {
 // "features", e.g. a community edition license with "features": ["abac"], or a commercial edition license
 // with "features": ["form-fill"]
 var featureKeys = map[string]string{
-	FeatureAbac:        "abac",
-	FeatureFormFill:    "form-fill",
 	FeatureCloudSignin: "cloud-signin",
 }
 

@@ -148,33 +148,7 @@
     "unsupported password type: %s": "Loại mật khẩu không được hỗ trợ: %s"
   },
   "edition": {
-    "Access reviews": "Rà soát quyền truy cập",
-    "Account governance": "Quản trị tài khoản",
-    "Attribute-based access control (ABAC)": "Kiểm soát truy cập dựa trên thuộc tính (ABAC)",
-    "CEF and LEEF audit log formats": "Định dạng nhật ký kiểm toán CEF và LEEF",
-    "Chinese SM cryptographic algorithms": "Thuật toán mật mã Trung Quốc (SM2, SM3, SM4)",
-    "Exclusive sign-in": "Đăng nhập độc quyền",
-    "Form autofill": "Tự động điền biểu mẫu",
-    "Hardware OTP token import": "Nhập token OTP phần cứng",
-    "Hardware security module": "Mô-đun bảo mật phần cứng",
-    "ID-JAG": "ID-JAG",
-    "Identity provider plugins": "Plugin nhà cung cấp danh tính",
-    "Keycloak syncer": "Bộ đồng bộ Keycloak",
-    "MCP gateway": "Cổng MCP",
-    "MCP management tools": "Công cụ quản lý MCP",
-    "MLPS compliance checklist": "Danh sách kiểm tra tuân thủ MLPS",
-    "Mobile one-click login": "Đăng nhập một chạm bằng số điện thoại",
-    "OpenTelemetry tracing": "Theo dõi OpenTelemetry",
-    "Paid integrations": "Tích hợp trả phí",
-    "Post-quantum key migration": "Post-quantum key migration",
-    "Privileged account management": "Quản lý tài khoản đặc quyền",
-    "Provisioning to legacy databases": "Cấp phát tài khoản vào cơ sở dữ liệu hệ thống cũ",
-    "Push notification MFA": "MFA qua thông báo đẩy",
-    "Rollback of agent changes": "Hoàn tác thay đổi của tác tử",
-    "SCIM provisioning": "Cấp phát tài khoản SCIM",
-    "Security dashboard and reports": "Bảng điều khiển và báo cáo bảo mật",
-    "Signing key rotation": "Xoay vòng khóa ký",
-    "Trusted organizations": "Tổ chức tin cậy"
+    "Paid integrations": "Tích hợp trả phí"
   },
   "enforcer": {
     "the adapter: %s is not found": "không tìm thấy adapter: %s"

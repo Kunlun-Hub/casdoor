@@ -17,7 +17,6 @@ package object
 import (
 	"fmt"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/util"
 )
 
@@ -53,13 +52,6 @@ type ProvisioningConfig struct {
 
 func (config *ProvisioningConfig) IsActive() bool {
 	return config != nil && config.IsEnabled
-}
-
-func (config *ProvisioningConfig) GetFeature() (string, string) {
-	if config.Type == ProvisioningTypeDatabase {
-		return edition.Enterprise, edition.FeatureDbProvisioning
-	}
-	return edition.Commercial, edition.FeatureScimProvisioning
 }
 
 const PermissionResourceTypeMcpTool = "MCP tool"

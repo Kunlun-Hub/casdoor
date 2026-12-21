@@ -12,7 +12,6 @@ import (
 	"strings"
 
 	"github.com/beego/beego/v2/server/web/context"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/xorm-io/core"
@@ -122,16 +121,10 @@ func getMcpChangeSession(owner string, filter *McpChangeFilter) *xorm.Session {
 }
 
 func GetMcpChangeCount(owner string, filter *McpChangeFilter) (int64, error) {
-	if err := edition.Require(edition.Commercial, edition.FeatureMcpManagement); err != nil {
-		return 0, err
-	}
 	return getMcpChangeSession(owner, filter).Count(&McpChange{})
 }
 
 func GetPaginationMcpChanges(owner string, filter *McpChangeFilter, offset int, limit int) ([]*McpChange, error) {
-	if err := edition.Require(edition.Commercial, edition.FeatureMcpManagement); err != nil {
-		return nil, err
-	}
 	changes := []*McpChange{}
 	err := getMcpChangeSession(owner, filter).Desc("created_time", "sequence").Limit(limit, offset).Find(&changes)
 	return changes, err
@@ -165,9 +158,6 @@ func (change *McpChange) getRelatedIds() []string {
 // fields back and a deleted one is added again. The newer changes of the object have to be rolled back first. The
 // request is authorized for the admin as the same change in the console would be.
 func RollbackMcpChange(ctx *context.Context, userId string, id string) error {
-	if err := edition.Require(edition.Enterprise, edition.FeatureMcpRollback); err != nil {
-		return err
-	}
 
 	change, err := GetMcpChange(id)
 	if err != nil {
@@ -185,9 +175,6 @@ func RollbackMcpChange(ctx *context.Context, userId string, id string) error {
 // RollbackMcpCall undoes all the changes of one tool call, the last one first, after checking that none of them
 // has a newer change from another call
 func RollbackMcpCall(ctx *context.Context, userId string, owner string, traceId string) error {
-	if err := edition.Require(edition.Enterprise, edition.FeatureMcpRollback); err != nil {
-		return err
-	}
 	if traceId == "" {
 		return fmt.Errorf("the trace ID is required")
 	}

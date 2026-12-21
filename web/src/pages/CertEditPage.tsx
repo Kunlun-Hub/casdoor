@@ -11,7 +11,6 @@ import {useOrganizationOptions} from "@/hooks/use-options";
 import * as CertBackend from "@/backend/CertBackend";
 import * as Setting from "@/lib/setting";
 import {ConfirmButton} from "@/components/common/ConfirmButton";
-import {EditionNotice} from "@/components/common/EditionNotice";
 
 const TYPES = ["SSL", "x509", "Payment"];
 
@@ -118,13 +117,6 @@ export default function CertEditPage() {
         // the stored key pair no longer matches the algorithm, so it is regenerated
         updateFields({cryptoAlgorithm: value, bitSize, certificate: "", privateKey: ""});
       },
-    },
-    {
-      type: "custom",
-      name: "edition",
-      labelKey: "system:License",
-      when: (ctx) => ctx.record.cryptoAlgorithm === "SM2" || isHsm(ctx),
-      render: () => <EditionNotice edition="Enterprise" />,
     },
     {
       type: "select",
@@ -338,7 +330,6 @@ function KeyRotation({cert, canRotate}: {cert: any; canRotate: boolean}) {
           {i18next.t("cert:Rotated time")}: {Setting.getFormattedDate(cert.rotatedTime)}, {i18next.t("cert:Previous key ID")}: {cert.previousKeyId}
         </p>
       ) : null}
-      <EditionNotice />
     </div>
   );
 }

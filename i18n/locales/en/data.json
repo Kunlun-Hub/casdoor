@@ -148,33 +148,7 @@
     "unsupported password type: %s": "unsupported password type: %s"
   },
   "edition": {
-    "Access reviews": "Access reviews",
-    "Account governance": "Account governance",
-    "Attribute-based access control (ABAC)": "Attribute-based access control (ABAC)",
-    "CEF and LEEF audit log formats": "CEF and LEEF audit log formats",
-    "Chinese SM cryptographic algorithms": "Chinese SM cryptographic algorithms",
-    "Exclusive sign-in": "Exclusive sign-in",
-    "Form autofill": "Form autofill",
-    "Hardware OTP token import": "Hardware OTP token import",
-    "Hardware security module": "Hardware security module",
-    "ID-JAG": "ID-JAG",
-    "Identity provider plugins": "Identity provider plugins",
-    "Keycloak syncer": "Keycloak syncer",
-    "MCP gateway": "MCP gateway",
-    "MCP management tools": "MCP management tools",
-    "MLPS compliance checklist": "MLPS compliance checklist",
-    "Mobile one-click login": "Mobile one-click login",
-    "OpenTelemetry tracing": "OpenTelemetry tracing",
-    "Paid integrations": "Paid integrations",
-    "Post-quantum key migration": "Post-quantum key migration",
-    "Privileged account management": "Privileged account management",
-    "Provisioning to legacy databases": "Provisioning to legacy databases",
-    "Push notification MFA": "Push notification MFA",
-    "Rollback of agent changes": "Rollback of agent changes",
-    "SCIM provisioning": "SCIM provisioning",
-    "Security dashboard and reports": "Security dashboard and reports",
-    "Signing key rotation": "Signing key rotation",
-    "Trusted organizations": "Trusted organizations"
+    "Paid integrations": "Paid integrations"
   },
   "enforcer": {
     "the adapter: %s is not found": "the adapter: %s is not found"

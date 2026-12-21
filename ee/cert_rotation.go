@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/core/logs"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 	"github.com/go-jose/go-jose/v4"
@@ -44,9 +43,6 @@ func getCertExpireTime(cert *object.Cert) (time.Time, bool) {
 // RotateCert generates a new key pair for a JWT signing cert. The tokens get a new "kid", and the previous key
 // stays in the JWKS and verifies the tokens it signed until the next rotation.
 func RotateCert(cert *object.Cert) error {
-	if err := edition.Require(edition.Commercial, edition.FeatureKeyRotation); err != nil {
-		return err
-	}
 	return rotateCert(cert)
 }
 

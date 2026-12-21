@@ -4,7 +4,6 @@ import {useNavigate, useParams} from "react-router-dom";
 import {UnauthorizedPage} from "@/components/common/UnauthorizedPage";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {Switch} from "@/components/ui/switch";
 import {Textarea} from "@/components/ui/textarea";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
@@ -77,7 +76,7 @@ const SYSLOG_FACILITIES = [
   "auth", "authpriv", "user", "daemon", "security",
   "local0", "local1", "local2", "local3", "local4", "local5", "local6", "local7",
 ];
-// CEF and LEEF, which SIEM and situational awareness platforms read, need an enterprise edition license
+// CEF and LEEF, which SIEM and situational awareness platforms read
 const SYSLOG_FORMATS = ["RFC 5424", "RFC 3164", "CEF", "LEEF"];
 
 const SCAN_HOST_OPTIONS = ["127.0.0.1/32", "10.0.0.0/24", "172.16.0.0/24", "192.168.1.0/24"];
@@ -953,9 +952,6 @@ export default function ProviderEditPage() {
       <FormRow labelKey="general:Host">
         <Input value={provider.host ?? ""} onChange={(e) => updateProviderField("host", e.target.value)} />
       </FormRow>
-      <FormRow labelKey="system:License">
-        <EditionNotice edition="Enterprise" />
-      </FormRow>
     </React.Fragment>
   );
 
@@ -1426,7 +1422,6 @@ export default function ProviderEditPage() {
           onChange={(v) => updateProviderField("templateCode", v)}
           options={SYSLOG_FORMATS.map((item) => ({id: item, name: item}))}
         />
-        {provider.templateCode === "CEF" || provider.templateCode === "LEEF" ? <EditionNotice edition="Enterprise" /> : null}
       </FormRow>
       <FormRow labelKey="general:State">
         <SelectField
@@ -1963,9 +1958,6 @@ export default function ProviderEditPage() {
       {provider.category === "ID Verification" && provider.type === "Plugin" ? (
         <React.Fragment>
           {renderActionRow()}
-          <FormRow labelKey="system:License">
-            <EditionNotice edition="Enterprise" />
-          </FormRow>
         </React.Fragment>
       ) : null}
       {provider.category === "ID Verification" && provider.type !== "Plugin" ? renderEndpointOnlyField() : null}

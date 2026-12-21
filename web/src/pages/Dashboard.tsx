@@ -265,7 +265,7 @@ export default function Dashboard() {
 
       {securityData ? (
         <div className="grid gap-4 [&>*]:min-w-0 xl:grid-cols-2">
-          <SecurityChecks edition={edition} checks={checks} />
+          <SecurityChecks checks={checks} />
           <SigninRisk data={securityData} />
         </div>
       ) : null}

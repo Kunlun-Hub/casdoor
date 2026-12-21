@@ -16,7 +16,6 @@ import {Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, Di
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import {PageHeader} from "@/components/crud/PageHeader";
 import {Loading} from "@/components/common/Loading";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {useAccount} from "@/hooks/use-account";
 import * as PrivilegedAccountBackend from "@/ee/backend/PrivilegedAccountBackend";
 import {EnumBadge, enumLabel} from "@/lib/enum-labels";
@@ -392,7 +391,6 @@ export default function PrivilegedAccessPage() {
   return (
     <div className="space-y-4">
       <PageHeader title={i18next.t("pam:Privileged access")} description={i18next.t("pam:Privileged access - Tooltip")} />
-      <EditionNotice edition="Enterprise" message={i18next.t("pam:Privileged account management needs the enterprise edition")} />
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="mb-2 flex-wrap">
           <TabsTrigger value="requests">{i18next.t("pam:My requests")}</TabsTrigger>

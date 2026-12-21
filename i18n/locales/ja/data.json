@@ -148,33 +148,7 @@
     "unsupported password type: %s": "サポートされていないパスワードタイプ：%s"
   },
   "edition": {
-    "Access reviews": "アクセスレビュー",
-    "Account governance": "アカウントガバナンス",
-    "Attribute-based access control (ABAC)": "属性ベースのアクセス制御（ABAC）",
-    "CEF and LEEF audit log formats": "CEF・LEEF 形式の監査ログ転送",
-    "Chinese SM cryptographic algorithms": "中国国家暗号アルゴリズム（SM2、SM3、SM4）",
-    "Exclusive sign-in": "排他ログイン",
-    "Form autofill": "フォーム自動入力",
-    "Hardware OTP token import": "ハードウェアOTPトークンのインポート",
-    "Hardware security module": "ハードウェアセキュリティモジュール",
-    "ID-JAG": "ID-JAG",
-    "Identity provider plugins": "IDプロバイダープラグイン",
-    "Keycloak syncer": "Keycloak 同期",
-    "MCP gateway": "MCP ゲートウェイ",
-    "MCP management tools": "MCP 管理ツール",
-    "MLPS compliance checklist": "等級保護（MLPS）チェックリスト",
-    "Mobile one-click login": "携帯番号ワンクリックログイン",
-    "OpenTelemetry tracing": "OpenTelemetry トレーシング",
-    "Paid integrations": "有料インテグレーション",
-    "Post-quantum key migration": "Post-quantum key migration",
-    "Privileged account management": "特権アカウント管理",
-    "Provisioning to legacy databases": "既存システムのデータベースへのプロビジョニング",
-    "Push notification MFA": "プッシュ通知 MFA",
-    "Rollback of agent changes": "エージェントによる変更のロールバック",
-    "SCIM provisioning": "SCIM プロビジョニング",
-    "Security dashboard and reports": "セキュリティダッシュボードとレポート",
-    "Signing key rotation": "署名鍵のローテーション",
-    "Trusted organizations": "信頼済みの組織"
+    "Paid integrations": "有料インテグレーション"
   },
   "enforcer": {
     "the adapter: %s is not found": "アダプタ「%s」が見つかりません"

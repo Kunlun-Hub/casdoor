@@ -7,7 +7,6 @@
 package ee
 
 import (
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee/gm"
 	"github.com/casdoor/casdoor/object"
 	"github.com/golang-jwt/jwt/v5"
@@ -20,9 +19,6 @@ func getJwtSigningKey(method jwt.SigningMethod, cert *object.Cert) (interface{},
 		return getCertSigner(cert)
 	}
 	if method == gm.SigningMethodSm2 {
-		if err := edition.Require(edition.Enterprise, edition.FeatureGuomi); err != nil {
-			return nil, err
-		}
 		return gm.ParsePrivateKey(cert.PrivateKey)
 	}
 	return object.ParseJwtSigningKey(method, cert)

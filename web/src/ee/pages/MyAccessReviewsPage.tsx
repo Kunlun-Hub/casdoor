@@ -9,7 +9,6 @@ import i18next from "i18next";
 import {Switch} from "@/components/ui/switch";
 import {Label} from "@/components/ui/label";
 import {Loading} from "@/components/common/Loading";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {PageHeader} from "@/components/crud/PageHeader";
 import {AccessReviewItemTable} from "@/ee/components/access-review/AccessReviewItemTable";
 import {useAccount} from "@/hooks/use-account";
@@ -46,7 +45,6 @@ export default function MyAccessReviewsPage() {
           </div>
         }
       />
-      <EditionNotice edition="Enterprise" />
       {items === null ? (
         <Loading />
       ) : (

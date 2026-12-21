@@ -2,17 +2,13 @@ import * as React from "react";
 import i18next from "i18next";
 import {Link} from "react-router-dom";
 import * as SystemBackend from "@/backend/SystemInfo";
-import * as Conf from "@/Conf";
 import {getPricingUrl, PricingUrl} from "@/lib/setting";
 
 export {getPricingUrl, PricingUrl};
 
-const ranks: Record<string, number> = {Community: 0, Commercial: 1, Enterprise: 2};
-
 interface LicenseInfo {
   edition: string;
-  // the features the license grants on their own, e.g. "abac" for a community edition license,
-  // or "form-fill" for a commercial edition license
+  // the features the license grants on their own, e.g. "cloud-signin" for a community edition license
   features?: string[];
   error?: string;
   expireTime?: string;
@@ -58,12 +54,6 @@ export function useLicenseFeatures(): string[] {
   return useLicenseInfo()?.features ?? [];
 }
 
-/** Whether a paid feature is missing: false until the license is known, or when the license gives the edition or grants the feature by its key. */
-export function useFeatureMissing(featureKey: string, edition = "Commercial"): boolean {
-  const info = useLicenseInfo();
-  return info !== null && (ranks[info.edition] ?? 0) < ranks[edition] && !(info.features ?? []).includes(featureKey);
-}
-
 export function getEditionText(edition: string) {
   if (edition === "Enterprise") {
     return i18next.t("system:Enterprise edition");
@@ -72,25 +62,6 @@ export function getEditionText(edition: string) {
     return i18next.t("system:Commercial edition");
   }
   return i18next.t("system:Community edition");
-}
-
-/** Tells that a setting needs a license, when the license gives a lower edition than it needs. */
-export function EditionNotice({edition = "Commercial", message}: {edition?: string; message?: string}) {
-  const current = useEdition();
-  if (current === null || (ranks[current] ?? 0) >= ranks[edition]) {
-    return null;
-  }
-
-  return (
-    <p className="mt-1.5 text-xs text-warning">
-      {message ?? i18next.t("general:Commercial edition required")}{" "}
-      {Conf.isUpgradeHidden(edition) ? null : (
-        <a href={getPricingUrl("notice", edition)} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-          {i18next.t("general:View editions and pricing")}
-        </a>
-      )}
-    </p>
-  );
 }
 
 /** Tells the administrators of the console that the configured license is invalid or has expired, so the paid features are off. */

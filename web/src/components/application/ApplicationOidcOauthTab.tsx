@@ -12,7 +12,6 @@ import type {ApplicationTabProps} from "@/components/application/types";
 import {enumSelectOptions, type EnumMap} from "@/lib/enum-labels";
 import {useProviderList} from "@/hooks/use-options";
 import * as Setting from "@/lib/setting";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {Button} from "@/components/ui/button";
 import {ConfirmButton} from "@/components/common/ConfirmButton";
 import {FederatedCredentialsField} from "@/components/application/ApplicationFederatedCredentials";
@@ -198,7 +197,6 @@ export function ApplicationOidcOauthTab({application, updateField}: ApplicationT
           onChange={(v) => updateField("grantTypes", v)}
           options={GRANT_TYPES}
         />
-        {(application.grantTypes ?? []).includes("urn:casdoor:params:oauth:grant-type:mobile-one-click") ? <EditionNotice /> : null}
       </FormRow>
       {/* scopes are ScopeItem objects (name / displayName / description), the
           same three columns antd's ScopeTable edits */}
@@ -313,7 +311,6 @@ export function ApplicationOidcOauthTab({application, updateField}: ApplicationT
           onChange={(v) => updateField("tokenSigningMethod", v)}
           options={TOKEN_SIGNING_METHODS.map((item) => ({id: item, name: item}))}
         />
-        {application.tokenSigningMethod === "SM2" ? <EditionNotice edition="Enterprise" /> : null}
       </FormRow>
       <FormRow block labelKey="application:Token group format">
         <SelectField

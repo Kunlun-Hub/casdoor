@@ -9,7 +9,6 @@ import dayjs from "dayjs";
 import {CrudListPage} from "@/components/crud/CrudListPage";
 import {boolColumn, dateColumn, linkColumn, organizationColumn, textColumn} from "@/components/crud/columns";
 import type {ColumnDef} from "@/components/crud/types";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {enumColumn} from "@/lib/enum-labels";
 import {useAccount} from "@/hooks/use-account";
 import {useOrganizationFilter} from "@/hooks/use-organization";
@@ -69,7 +68,6 @@ export default function PrivilegedAccountListPage() {
 
   return (
     <div className="space-y-2">
-      <EditionNotice edition="Enterprise" message={i18next.t("pam:Privileged account management needs the enterprise edition")} />
       <CrudListPage
         title={i18next.t("pam:Privileged accounts")}
         description={i18next.t("pam:Privileged accounts - Tooltip")}

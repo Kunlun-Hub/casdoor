@@ -18,7 +18,6 @@ import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/c
 import {PageHeader} from "@/components/crud/PageHeader";
 import {Loading} from "@/components/common/Loading";
 import {SearchableSelect} from "@/components/common/SearchableSelect";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {useAccount} from "@/hooks/use-account";
 import {useOrganizationOptions} from "@/hooks/use-options";
 import * as EnterpriseBackend from "@/ee/backend/EnterpriseBackend";
@@ -560,7 +559,7 @@ function OtpDeviceTab({owner}: {owner: string}) {
   );
 }
 
-/** The enterprise edition's compliance and governance tools for one organization. */
+/** The compliance and governance tools for one organization. */
 export default function CompliancePage() {
   const {account} = useAccount();
   const organizations = useOrganizationOptions();
@@ -579,7 +578,6 @@ export default function CompliancePage() {
         description={i18next.t("enterprise:Compliance - Tooltip")}
         actions={isGlobalAdmin ? <SearchableSelect className="w-60" value={owner} onChange={setOwner} options={organizations} /> : null}
       />
-      <EditionNotice edition="Enterprise" />
       {owner ? (
         <Tabs defaultValue="report">
           <TabsList className="mb-2 flex-wrap">

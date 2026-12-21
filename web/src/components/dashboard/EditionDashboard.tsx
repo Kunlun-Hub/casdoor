@@ -1,21 +1,13 @@
 import * as React from "react";
 import i18next from "i18next";
-import {ArrowRight, ArrowUpRight, Check, Gem, Lock, ShieldAlert, ShieldCheck, Sparkles} from "lucide-react";
+import {ArrowRight, Check, Gem, ShieldAlert, ShieldCheck, Sparkles} from "lucide-react";
 import {Link} from "react-router-dom";
 import {Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis} from "recharts";
-import * as Conf from "@/Conf";
-import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
-import {getEditionText, getPricingUrl} from "@/components/common/EditionNotice";
+import {getEditionText} from "@/components/common/EditionNotice";
 import * as Setting from "@/lib/setting";
 import {cn} from "@/lib/utils";
-
-const ranks: Record<string, number> = {Community: 0, Commercial: 1, Enterprise: 2};
-
-export function hasEdition(current: string, required: string) {
-  return (ranks[current] ?? 0) >= (ranks[required] ?? 0);
-}
 
 /** what GET /api/get-dashboard-security returns */
 export interface DashboardSecurity {
@@ -45,7 +37,6 @@ export interface DashboardSecurity {
 
 export interface SecurityCheck {
   key: string;
-  edition: string;
   ok: boolean;
   title: string;
   detail: string;
@@ -63,7 +54,6 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
   return [
     {
       key: "adminMfa",
-      edition: "Community",
       ok: data.adminsWithoutMfa === 0,
       title: i18next.t("home:MFA for admins"),
       detail: data.adminsWithoutMfa === 0
@@ -74,7 +64,6 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "inactive",
-      edition: "Community",
       ok: data.inactiveUsers === 0 || (orgs > 0 && missing("disableInactive") === 0),
       title: i18next.t("home:Inactive accounts"),
       detail: data.inactiveUsers === 0
@@ -85,7 +74,6 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "session",
-      edition: "Community",
       ok: data.applications === 0 || data.applicationsWithSessionControl === data.applications || (orgs > 0 && missing("inactiveTimeout") === 0),
       title: i18next.t("home:Session control"),
       detail: i18next.t("home:Applications with session control (%s / %d)")
@@ -95,7 +83,6 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "passwordCheck",
-      edition: "Community",
       ok: orgs > 0 && missing("passwordCheck") === 0,
       title: i18next.t("home:Weak and leaked passwords"),
       detail: missing("passwordCheck") === 0
@@ -106,7 +93,6 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "stuffing",
-      edition: "Community",
       ok: orgs > 0 && missing("stuffing") === 0,
       title: i18next.t("home:Credential stuffing"),
       detail: missing("stuffing") === 0
@@ -117,7 +103,6 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "signinAlert",
-      edition: "Community",
       ok: orgs > 0 && missing("signinAlert") === 0,
       title: i18next.t("organization:Sign-in alerts"),
       detail: missing("signinAlert") === 0
@@ -128,7 +113,6 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "certs",
-      edition: "Community",
       ok: data.certsExpiring === 0,
       title: i18next.t("home:Signing keys and certificates"),
       detail: data.certsExpiring > 0
@@ -141,7 +125,6 @@ export function getSecurityChecks(data: DashboardSecurity, organization: string)
     },
     {
       key: "masking",
-      edition: "Community",
       ok: orgs > 0 && missing("masking") === 0,
       title: i18next.t("home:Personal data masking"),
       detail: missing("masking") === 0
@@ -187,27 +170,6 @@ function getGrade(score: number) {
     return i18next.t("home:Fair");
   }
   return i18next.t("home:Needs attention");
-}
-
-/** Where "upgrade" goes: on a demo site with a demo site for that edition there, elsewhere the pricing page. */
-function UpgradeButton({edition, variant = "default", className}: {edition: string; variant?: "default" | "outline" | "secondary"; className?: string}) {
-  const label = edition === "Enterprise" ? i18next.t("home:Try the enterprise edition") : i18next.t("home:Try the commercial edition");
-  if (Conf.ThemeShowcase) {
-    return (
-      <Button type="button" variant={variant} className={className} onClick={() => Conf.setDemoEdition(edition)}>
-        {label}
-        <ArrowRight />
-      </Button>
-    );
-  }
-  return (
-    <Button asChild variant={variant} className={className}>
-      <a href={getPricingUrl("dashboard", edition)} target="_blank" rel="noreferrer">
-        {edition === "Enterprise" ? i18next.t("home:Upgrade to the enterprise edition") : i18next.t("home:Upgrade to the commercial edition")}
-        <ArrowUpRight />
-      </a>
-    </Button>
-  );
 }
 
 function EditionBadge({edition, className}: {edition: string; className?: string}) {
@@ -270,7 +232,7 @@ function EditionsLink({className}: {className?: string}) {
   );
 }
 
-/** The band across the top of the dashboard: which edition this is, and what it gives or would give. */
+/** The band across the top of the dashboard: the edition, the license and the security posture. */
 export function EditionHero({edition, license, data, checks, score}: {
   edition: string;
   license: any;
@@ -279,7 +241,10 @@ export function EditionHero({edition, license, data, checks, score}: {
   score: number;
 }) {
   const findings = checks.filter((check) => !check.ok).length;
-  const lockedFindings = checks.filter((check) => !check.ok && !hasEdition(edition, check.edition)).length;
+  const grade = getGrade(score);
+  const findingsText = findings === 0
+    ? i18next.t("home:Every check passes")
+    : i18next.t("home:%s checks need attention").replace("%s", String(findings));
 
   if (edition === "Enterprise") {
     return (
@@ -298,10 +263,8 @@ export function EditionHero({edition, license, data, checks, score}: {
               <span className="text-sm text-white/60">{i18next.t("home:Security posture")}</span>
             </div>
             <div className="text-2xl font-semibold tracking-tight">
-              {getGrade(score)}
-              <span className="ml-3 text-base font-normal text-white/70">
-                {findings === 0 ? i18next.t("home:Every check passes") : i18next.t("home:%s checks need attention").replace("%s", String(findings))}
-              </span>
+              {grade}
+              <span className="ml-3 text-base font-normal text-white/70">{findingsText}</span>
             </div>
             <p className="max-w-2xl text-sm text-white/65">
               {i18next.t("home:The score weighs MFA, inactive accounts, session control, password checks, credential stuffing, sign-in alerts, key expiry and data masking across your organizations.")}
@@ -336,77 +299,52 @@ export function EditionHero({edition, license, data, checks, score}: {
     return (
       <div className="relative overflow-hidden rounded-xl border border-indigo-500/20 bg-gradient-to-br from-indigo-600/[0.08] via-violet-500/[0.05] to-transparent p-5 sm:p-6" data-tour="edition-hero">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-center">
+          <ScoreRing score={score} trackClassName="stroke-indigo-500/15" barClassName="stroke-indigo-600" />
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <EditionBadge edition="Commercial" />
               {license?.licensee ? <span className="text-sm text-muted-foreground">{license.licensee}</span> : null}
               <span className="text-sm text-muted-foreground">{formatExpiry(license)}</span>
+              <span className="text-sm text-muted-foreground">{grade}</span>
             </div>
-            <div className="text-xl font-semibold tracking-tight">
-              {i18next.t("home:%s of %d protections are on").replace("%s", String(enabled)).replace("%d", String(protections.length))}
-            </div>
+            <div className="text-xl font-semibold tracking-tight">{findingsText}</div>
             <div className="h-2 max-w-md overflow-hidden rounded-full bg-indigo-500/10">
               <div className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-violet-500" style={{width: `${(enabled / protections.length) * 100}%`}} />
             </div>
-            <p className="text-sm text-muted-foreground">{i18next.t("home:Business-hours support is included with your license.")}</p>
+            <p className="text-sm text-muted-foreground">
+              {i18next.t("home:%s of %d protections are on").replace("%s", String(enabled)).replace("%d", String(protections.length))}
+            </p>
             <EditionsLink className="text-indigo-700 dark:text-indigo-300" />
           </div>
-          {Conf.isUpgradeHidden("Enterprise") ? null : (
-            <div className="flex w-fit shrink-0 items-center gap-4 rounded-lg border border-dashed border-[#c9a45c]/50 bg-background/60 p-4">
-              <ScoreRing score={score} className="size-[72px] blur-[6px]" trackClassName="stroke-muted" barClassName="stroke-[#c9a45c]" />
-              <div className="max-w-[220px] space-y-1.5">
-                <EditionBadge edition="Enterprise" />
-                <div className="text-sm font-medium">{i18next.t("home:Security posture score")}</div>
-                <UpgradeButton edition="Enterprise" variant="outline" className="h-8 px-3 text-xs" />
-              </div>
-            </div>
-          )}
         </div>
       </div>
     );
   }
 
-  if (Conf.isUpgradeHidden("Commercial")) {
-    return null;
-  }
-
   return (
     <div className="rounded-xl border bg-card p-5 sm:p-6" data-tour="edition-hero">
       <div className="flex flex-col gap-5 xl:flex-row xl:items-center">
+        <ScoreRing score={score} />
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">{getEditionText("Community")}</Badge>
-            {lockedFindings > 0 ? (
-              <span className="inline-flex items-center gap-1 text-sm text-warning">
-                <ShieldAlert className="size-4" />
-                {i18next.t("home:%s findings below can be fixed by the commercial edition").replace("%s", String(lockedFindings))}
-              </span>
-            ) : null}
+            <EditionBadge edition={edition} />
+            <span className="text-sm text-muted-foreground">{i18next.t("home:Security posture")}</span>
           </div>
-          <div className="text-xl font-semibold tracking-tight">{i18next.t("home:Protect your users with the commercial edition")}</div>
+          <div className="text-xl font-semibold tracking-tight">
+            {grade}
+            <span className="ml-3 text-base font-normal text-muted-foreground">{findingsText}</span>
+          </div>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            {i18next.t("home:Idle timeouts, exclusive sign-in, leaked password checks, credential stuffing defense, new device alerts, key rotation and business-hours support, on the same Casdoor you run now.")}
+            {i18next.t("home:The score weighs MFA, inactive accounts, session control, password checks, credential stuffing, sign-in alerts, key expiry and data masking across your organizations.")}
           </p>
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <UpgradeButton edition="Commercial" />
-          <UpgradeButton edition="Enterprise" variant="outline" />
-          <Button asChild variant="ghost">
-            <Link to="/editions">
-              {i18next.t("edition:See every feature and take the tour")}
-              <ArrowRight />
-            </Link>
-          </Button>
         </div>
       </div>
     </div>
   );
 }
 
-/** The checks with what each found; a check the edition does not cover shows its finding but locks its fix. */
-export function SecurityChecks({edition, checks: allChecks}: {edition: string; checks: SecurityCheck[]}) {
-  // an on-premise license is not offered the checks of the higher editions
-  const checks = allChecks.filter((check) => !Conf.isUpgradeHidden(check.edition));
+/** The checks with what each found and the fix one click away. */
+export function SecurityChecks({checks}: {checks: SecurityCheck[]}) {
   return (
     <Card data-tour="security-checks">
       <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
@@ -417,44 +355,33 @@ export function SecurityChecks({edition, checks: allChecks}: {edition: string; c
       </CardHeader>
       <CardContent className="p-0">
         <ul className="divide-y">
-          {checks.map((check) => {
-            const unlocked = hasEdition(edition, check.edition);
-            return (
-              <li key={check.key} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 sm:px-6">
-                <span
-                  aria-hidden
-                  className={cn(
-                    "flex size-8 shrink-0 items-center justify-center rounded-full",
-                    check.ok ? "bg-success/10 text-success" : "bg-warning/10 text-warning",
-                  )}
-                >
-                  {check.ok ? <ShieldCheck className="size-4" /> : <ShieldAlert className="size-4" />}
-                </span>
-                <div className="min-w-[12rem] flex-1">
-                  <div className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                    {check.title}
-                    {check.edition !== "Community" && !unlocked ? <EditionBadge edition={check.edition} /> : null}
-                  </div>
-                  <div className="text-xs text-muted-foreground">{check.detail}</div>
-                </div>
-                {check.ok ? (
-                  <Check className="size-4 shrink-0 text-success" />
-                ) : unlocked ? (
-                  <Button asChild variant="ghost" size="sm" className="ml-auto h-auto min-h-8 whitespace-normal text-right text-xs">
-                    <Link to={check.to}>
-                      {check.fix}
-                      <ArrowRight />
-                    </Link>
-                  </Button>
-                ) : (
-                  <span className="ml-auto inline-flex items-center gap-1 text-right text-xs text-muted-foreground" title={check.fix}>
-                    <Lock className="size-3.5" />
-                    {check.fix}
-                  </span>
+          {checks.map((check) => (
+            <li key={check.key} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 sm:px-6">
+              <span
+                aria-hidden
+                className={cn(
+                  "flex size-8 shrink-0 items-center justify-center rounded-full",
+                  check.ok ? "bg-success/10 text-success" : "bg-warning/10 text-warning",
                 )}
-              </li>
-            );
-          })}
+              >
+                {check.ok ? <ShieldCheck className="size-4" /> : <ShieldAlert className="size-4" />}
+              </span>
+              <div className="min-w-[12rem] flex-1">
+                <div className="flex flex-wrap items-center gap-2 text-sm font-medium">{check.title}</div>
+                <div className="text-xs text-muted-foreground">{check.detail}</div>
+              </div>
+              {check.ok ? (
+                <Check className="size-4 shrink-0 text-success" />
+              ) : (
+                <Button asChild variant="ghost" size="sm" className="ml-auto h-auto min-h-8 whitespace-normal text-right text-xs">
+                  <Link to={check.to}>
+                    {check.fix}
+                    <ArrowRight />
+                  </Link>
+                </Button>
+              )}
+            </li>
+          ))}
         </ul>
       </CardContent>
     </Card>

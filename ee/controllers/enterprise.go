@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/server/web/pagination"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/util"
 )
@@ -26,16 +25,6 @@ func (c *ApiController) requireOrganizationAdmin() (string, bool) {
 		return "", false
 	}
 	return owner, true
-}
-
-// requireEnterpriseAdmin checks that the enterprise feature is licensed and that the current user administers the
-// organization in the query parameter "owner", then returns that organization
-func (c *ApiController) requireEnterpriseAdmin(feature string) (string, bool) {
-	if err := edition.Require(edition.Enterprise, feature); err != nil {
-		c.ResponseError(err.Error())
-		return "", false
-	}
-	return c.requireOrganizationAdmin()
 }
 
 // VerifyRecords
@@ -66,7 +55,7 @@ func (c *ApiController) VerifyRecords() {
 // @Success 200 {object} object.ComplianceReport The Response object
 // @router /get-compliance-report [get]
 func (c *ApiController) GetComplianceReport() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureComplianceReport)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -107,7 +96,7 @@ func (c *ApiController) GetSodConflicts() {
 // @Success 200 {array} object.OrphanAccount The Response object
 // @router /get-orphan-accounts [get]
 func (c *ApiController) GetOrphanAccounts() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureGovernance)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -167,7 +156,7 @@ func (c *ApiController) getSecurityPeriod() (time.Time, time.Time, bool, error) 
 // @Success 200 {object} object.SecurityOverview The Response object
 // @router /get-security-overview [get]
 func (c *ApiController) GetSecurityOverview() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureSecurityOverview)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -194,7 +183,7 @@ func (c *ApiController) GetSecurityOverview() {
 // @Success 200 {object} object.SecurityScreen The Response object
 // @router /get-security-screen [get]
 func (c *ApiController) GetSecurityScreen() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureSecurityOverview)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -218,7 +207,7 @@ func (c *ApiController) GetSecurityScreen() {
 // @Success 200 {file} file The .docx file
 // @router /get-security-report-docx [get]
 func (c *ApiController) GetSecurityReportDocx() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureSecurityOverview)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -281,7 +270,7 @@ func (c *ApiController) GetConsentLogs() {
 // @Success 200 {object} object.OtpTokenImportResult The Response object
 // @router /import-otp-devices [post]
 func (c *ApiController) ImportOtpTokens() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureOtpTokenImport)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}

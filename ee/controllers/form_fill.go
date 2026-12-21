@@ -52,7 +52,7 @@ func (c *ApiController) requireFormFillUser() (*object.User, bool) {
 // GetFormFillSites
 // @Title GetFormFillSites
 // @Tag Form Autofill API
-// @Description get the legacy systems whose sign-in forms are filled for the current user, without the passwords. data2 is true with the form autofill of the enterprise edition, and false when only the managed accounts are filled into the Signin URL of their applications.
+// @Description get the legacy systems whose sign-in forms are filled for the current user, without the passwords. data2 is always true for the full form autofill.
 // @Success 200 {array} object.FormFillSite The Response object
 // @router /get-form-fill-sites [get]
 func (c *ApiController) GetFormFillSites() {
@@ -65,7 +65,7 @@ func (c *ApiController) GetFormFillSites() {
 		c.ResponseError(err.Error())
 		return
 	}
-	c.ResponseOk(sites, ee.IsFullFormFill())
+	c.ResponseOk(sites, true)
 }
 
 // GetFormFillAccount

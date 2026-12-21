@@ -58,60 +58,8 @@ func (c *ApiController) LocalizeEditionError(resp *Response) {
 // that the i18n generator keeps them
 func (c *ApiController) getEditionFeatureName(feature string) string {
 	switch feature {
-	case edition.FeatureExclusiveSignin:
-		return c.T("edition:Exclusive sign-in")
-	case edition.FeatureMobileOneClick:
-		return c.T("edition:Mobile one-click login")
-	case edition.FeatureIdJag:
-		return c.T("edition:ID-JAG")
-	case edition.FeatureMcpGateway:
-		return c.T("edition:MCP gateway")
-	case edition.FeatureKeycloakSyncer:
-		return c.T("edition:Keycloak syncer")
-	case edition.FeatureKeyRotation:
-		return c.T("edition:Signing key rotation")
-	case edition.FeaturePushMfa:
-		return c.T("edition:Push notification MFA")
 	case edition.FeaturePaidIntegrations:
 		return c.T("edition:Paid integrations")
-	case edition.FeatureTracing:
-		return c.T("edition:OpenTelemetry tracing")
-	case edition.FeatureAbac:
-		return c.T("edition:Attribute-based access control (ABAC)")
-	case edition.FeatureGuomi:
-		return c.T("edition:Chinese SM cryptographic algorithms")
-	case edition.FeatureSiemFormats:
-		return c.T("edition:CEF and LEEF audit log formats")
-	case edition.FeatureGovernance:
-		return c.T("edition:Account governance")
-	case edition.FeatureComplianceReport:
-		return c.T("edition:MLPS compliance checklist")
-	case edition.FeatureSecurityOverview:
-		return c.T("edition:Security dashboard and reports")
-	case edition.FeatureOtpTokenImport:
-		return c.T("edition:Hardware OTP token import")
-	case edition.FeaturePluginIdp:
-		return c.T("edition:Identity provider plugins")
-	case edition.FeatureFormFill:
-		return c.T("edition:Form autofill")
-	case edition.FeatureHsm:
-		return c.T("edition:Hardware security module")
-	case edition.FeaturePam:
-		return c.T("edition:Privileged account management")
-	case edition.FeatureAccessReview:
-		return c.T("edition:Access reviews")
-	case edition.FeaturePqcMigration:
-		return c.T("edition:Post-quantum key migration")
-	case edition.FeatureMcpManagement:
-		return c.T("edition:MCP management tools")
-	case edition.FeatureMcpRollback:
-		return c.T("edition:Rollback of agent changes")
-	case edition.FeatureScimProvisioning:
-		return c.T("edition:SCIM provisioning")
-	case edition.FeatureDbProvisioning:
-		return c.T("edition:Provisioning to legacy databases")
-	case edition.FeatureTrustedOrg:
-		return c.T("edition:Trusted organizations")
 	default:
 		return feature
 	}

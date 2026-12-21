@@ -39,8 +39,7 @@ type DelegatedScope struct {
 	protected    map[string]bool
 }
 
-// DelegatedAdminInfo tells the console what the signed-in user administers, Active is false when the license no
-// longer covers the delegated administration
+// DelegatedAdminInfo tells the console what the signed-in user administers
 type DelegatedAdminInfo struct {
 	Active       bool     `json:"active"`
 	RootGroups   []string `json:"rootGroups"`

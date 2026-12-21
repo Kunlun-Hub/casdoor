@@ -14,7 +14,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
@@ -26,7 +25,7 @@ const BuiltinServer = "casdoor"
 
 const traceIdHeader = "X-Casdoor-Trace-Id"
 
-// toolDef is a tool of the commercial edition
+// toolDef is a management tool of Casdoor's own MCP server
 type toolDef struct {
 	Name        string
 	Description string
@@ -86,12 +85,8 @@ var dryRunProperty = map[string]interface{}{
 	"description": "Only tell what the call would change, without changing anything",
 }
 
-// ListTools adds the tools of the commercial edition, and the dry run of the write tools, when the license allows
+// ListTools adds the management tools, and the dry run of the write tools
 func (e *extension) ListTools(tools []mcpself.McpTool) []mcpself.McpTool {
-	if !edition.Has(edition.Commercial) {
-		return tools
-	}
-
 	result := []mcpself.McpTool{}
 	for _, tool := range tools {
 		if write, ok := builtinWrites[tool.Name]; ok {
@@ -178,20 +173,10 @@ func isMigrationChange(name string) bool {
 	return name == "apply_migration" || name == "undo_migration"
 }
 
-// CallTool runs a tool of the commercial edition, and wraps the tools of the server itself with the dry run, the
-// approval of the enterprise edition and the records of who changed what
+// CallTool runs a management tool, and wraps the tools of the server itself with the dry run, the approval and the
+// records of who changed what
 func (e *extension) CallTool(c *mcpself.McpController, id interface{}, name string, arguments json.RawMessage, next func()) {
 	def := findToolDef(name)
-	if def == nil && !edition.Has(edition.Commercial) {
-		// an agent that asks for a dry run must not get the change made instead
-		if builtinWrites[name] != nil && strings.Contains(string(arguments), `"dryRun"`) {
-			c.SendToolErrorResult(id, edition.Require(edition.Commercial, edition.FeatureMcpManagement).Error())
-			return
-		}
-		next()
-		return
-	}
-
 	t := &toolCall{c: c, id: id, name: name, arguments: arguments, def: def, builtin: builtinWrites[name], startTime: time.Now()}
 	t.args = map[string]json.RawMessage{}
 	if len(arguments) > 0 && json.Unmarshal(arguments, &t.args) != nil {
@@ -211,10 +196,6 @@ func (e *extension) CallTool(c *mcpself.McpController, id interface{}, name stri
 	t.caller = caller
 
 	if def != nil {
-		if err = edition.Require(edition.Commercial, edition.FeatureMcpManagement); err != nil {
-			t.finish("", err)
-			return
-		}
 		for _, scope := range def.MoreScopes {
 			if !t.hasScope(scope) {
 				t.finish("", fmt.Errorf("the tool %s also needs the scope %s, sign in again and grant it", name, scope))

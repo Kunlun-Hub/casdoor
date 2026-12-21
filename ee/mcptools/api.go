@@ -52,7 +52,7 @@ var forwardedHeaders = []string{"Accept-Language", "User-Agent", "X-Forwarded-Fo
 
 // callApi makes a request to the REST API inside the server for the user, after authorizing it as the same request
 // from outside would be, so that a tool can do only what the user may do in the console and the API's own checks,
-// masking and edition limits apply to it
+// masking apply to it
 func callApi(parent *context.Context, userId string, method string, path string, query url.Values, body interface{}, action apiAction) (*apiResponse, error) {
 	var bodyBytes []byte
 	if body != nil {

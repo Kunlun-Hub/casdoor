@@ -322,10 +322,6 @@ func UpdateProvider(id string, provider *Provider) (bool, error) {
 	if err := normalizeSmsTemplateParams(provider); err != nil {
 		return false, err
 	}
-	if err := CheckProviderEdition(provider); err != nil {
-		return false, err
-	}
-
 	if name != provider.Name {
 		err = checkProviderNameAvailable(provider, owner, name)
 		if err != nil {
@@ -401,10 +397,6 @@ func AddProvider(provider *Provider) (bool, error) {
 	if err := normalizeSmsTemplateParams(provider); err != nil {
 		return false, err
 	}
-	if err := CheckProviderEdition(provider); err != nil {
-		return false, err
-	}
-
 	if err := checkProviderNameAvailable(provider, "", ""); err != nil {
 		return false, err
 	}

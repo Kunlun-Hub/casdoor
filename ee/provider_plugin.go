@@ -14,15 +14,13 @@ import (
 	"time"
 
 	"github.com/casdoor/casdoor/action"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/idp"
 	"github.com/casdoor/casdoor/object"
 	"golang.org/x/oauth2"
 )
 
 // Third-party sign-in by actions of kind "idp" installed from the Marketplace, such as the government and office IM
-// platforms (Zhejiang Zhengding, WeLink, Yunzhijia). They need an enterprise edition license, or the edition of a paid
-// plugin made for the commercial edition.
+// platforms (Zhejiang Zhengding, WeLink, Yunzhijia).
 
 const (
 	idpTokenExtraKey = "casdoorPluginExtra"
@@ -46,26 +44,7 @@ type PluginChallenge struct {
 	ExpiresAt int64  `json:"expiresAt"`
 }
 
-// requirePluginIdpEdition checks the license for an identity provider plugin: the edition a paid plugin was published
-// for, the enterprise edition for any other
-func requirePluginIdpEdition(provider *object.Provider) error {
-	required := edition.Enterprise
-	if provider.SubType != "" {
-		pluginEdition, err := object.GetActionEdition(provider.Owner, provider.SubType)
-		if err != nil {
-			return err
-		}
-		if pluginEdition == edition.Commercial {
-			required = edition.Commercial
-		}
-	}
-	return edition.Require(required, edition.FeaturePluginIdp)
-}
-
 func getPluginIdpModule(provider *object.Provider) (*action.Module, error) {
-	if err := requirePluginIdpEdition(provider); err != nil {
-		return nil, err
-	}
 	if provider.SubType == "" {
 		return nil, fmt.Errorf("choose the plugin of the provider: %s", provider.Name)
 	}
@@ -124,9 +103,6 @@ func GetPluginScript(provider *object.Provider) (string, error) {
 	if provider.Type != object.ProviderTypePlugin || provider.Category != "OAuth" || provider.SubType == "" {
 		return "", nil
 	}
-	if err := requirePluginIdpEdition(provider); err != nil {
-		return "", err
-	}
 	return object.GetActionScript(provider.Owner, provider.SubType)
 }
 
@@ -179,15 +155,4 @@ func (p *pluginIdProvider) GetUserInfo(token *oauth2.Token) (*idp.UserInfo, erro
 		AvatarUrl:   user.Avatar,
 		Extra:       user.Extra,
 	}, nil
-}
-
-// CheckProviderEdition refuses saving a provider of a kind that needs a license the instance doesn't have
-func CheckProviderEdition(provider *object.Provider) error {
-	if provider == nil || provider.Type != object.ProviderTypePlugin {
-		return nil
-	}
-	if provider.Category == "OAuth" {
-		return requirePluginIdpEdition(provider)
-	}
-	return nil
 }

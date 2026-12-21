@@ -18,7 +18,6 @@ import {useEditRecord} from "@/hooks/use-edit-record";
 import * as ServerBackend from "@/backend/ServerBackend";
 import {submitEdit} from "@/lib/crud";
 import * as Setting from "@/lib/setting";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {McpRecordTable} from "@/ee/components/server/McpRecordTable";
 
 /** Accepts the definition the MCP server now gives for a held tool, so the gateway lists and calls it again */
@@ -378,7 +377,6 @@ export default function ServerEditPage() {
       </FormRow>
       <FormRow labelKey="provider:Base URL">
         <Input readOnly value={`${Setting.getOriginUrl()}/api/server/${server.owner}/${server.name}`} />
-        <EditionNotice />
         <p className="mt-1.5 text-xs text-muted-foreground">
           {i18next.t("server:Agent platforms that only send fixed headers, such as Alibaba Cloud Bailian, Baidu Qianfan and Coze, can use a key of the Keys page: Authorization: Bearer <access key>:<access secret>")}
         </p>

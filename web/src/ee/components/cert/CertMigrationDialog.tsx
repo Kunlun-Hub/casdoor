@@ -10,7 +10,6 @@ import {Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, Di
 import {Button} from "@/components/ui/button";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import {SelectField} from "@/components/common/SelectField";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import * as CertMigrationBackend from "@/ee/backend/CertMigrationBackend";
 import * as Setting from "@/lib/setting";
 
@@ -71,7 +70,6 @@ export function CertMigrationDialog({certId, open, onOpenChange, onMigrated, pre
           <DialogTitle>{i18next.t("cert:Migrate to another algorithm")}: {certId}</DialogTitle>
           <DialogDescription>{i18next.t("cert:Migrate to another algorithm - Tooltip")}</DialogDescription>
         </DialogHeader>
-        <EditionNotice />
         <div className="space-y-3 text-sm">
           <div className="flex items-center gap-2">
             <span className="w-28 text-muted-foreground">{i18next.t("cert:New algorithm")}</span>

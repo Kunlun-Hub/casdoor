@@ -53,7 +53,7 @@ export function newAccessReview(organizationName: string) {
   };
 }
 
-/** The access review campaigns (定期权限复核) of the organization, an enterprise edition feature. */
+/** The access review campaigns (定期权限复核) of the organization. */
 export default function AccessReviewListPage() {
   const {account} = useAccount();
   const organizationName = useRequestOrganization();

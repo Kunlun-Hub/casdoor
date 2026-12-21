@@ -29,7 +29,6 @@ import {TransactionTable} from "@/components/user/TransactionTable";
 import * as OrganizationBackend from "@/backend/OrganizationBackend";
 import * as TransactionBackend from "@/backend/TransactionBackend";
 import * as Setting from "@/lib/setting";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {SecurityPolicyTab} from "@/ee/components/organization/SecurityPolicyTab";
 import {EnterprisePolicyTab} from "@/ee/components/organization/EnterprisePolicyTab";
 import {OrganizationDeviceTrustTab} from "@/components/organization/OrganizationDeviceTrustTab";
@@ -328,7 +327,6 @@ export default function OrganizationEditPage() {
           </FormRow>
           <FormRow labelKey="organization:Enable exclusive signin across applications">
             <Switch checked={!!organization.enableExclusiveSignin} onCheckedChange={(v) => update("enableExclusiveSignin", v)} />
-            {organization.enableExclusiveSignin ? <EditionNotice /> : null}
           </FormRow>
           {organization.enableExclusiveSignin ? (
             <FormRow labelKey="application:Max sessions">
@@ -353,7 +351,6 @@ export default function OrganizationEditPage() {
               onChange={(value) => update("passwordType", value)}
               options={PASSWORD_TYPES.map((item) => ({id: item, name: item}))}
             />
-            {organization.passwordType === "pbkdf2-sm3" ? <EditionNotice edition="Enterprise" /> : null}
           </FormRow>
           <FormRow labelKey="general:Password salt">
             <Input value={organization.passwordSalt ?? ""} onChange={(e) => update("passwordSalt", e.target.value)} />
@@ -599,7 +596,6 @@ export default function OrganizationEditPage() {
           {organization.name !== "built-in" ? (
             <FormRow labelKey="organization:Trusted organization">
               <Switch checked={!!organization.isTrusted} disabled={!Setting.isAdminUser(account)} onCheckedChange={(v) => update("isTrusted", v)} />
-              {organization.isTrusted ? <EditionNotice /> : null}
             </FormRow>
           ) : null}
           <FormRow labelKey="organization:Init score">
@@ -754,7 +750,6 @@ export default function OrganizationEditPage() {
                 },
               ]}
             />
-            {(organization.idJagIssuers ?? []).length > 0 ? <EditionNotice /> : null}
           </FormRow>
           <FormRow labelKey="organization:Admin navbar items" block>
             <NavItemTree

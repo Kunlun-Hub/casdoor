@@ -7,16 +7,12 @@
 package ee
 
 import (
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
 )
 
 // isTrustedOrganization lets the providers of an organization that a global admin trusts reach the intranet
 func isTrustedOrganization(name string) bool {
-	if !edition.Has(edition.Commercial) {
-		return false
-	}
 	organization, err := object.GetOrganization(util.GetId("admin", name))
 	return err == nil && organization != nil && organization.IsTrusted
 }

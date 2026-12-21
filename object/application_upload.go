@@ -218,7 +218,7 @@ func UploadApplications(path string, organization string, lang string, checkQuot
 			res.Errors = append(res.Errors, fmt.Sprintf("line %d: %s: %s", line, name, err.Error()))
 			break
 		}
-		if err = CheckApplicationEdition(application); err != nil {
+		if err = CheckProvisioningConfig(application); err != nil {
 			res.Errors = append(res.Errors, fmt.Sprintf("line %d: %s: %s", line, name, err.Error()))
 			continue
 		}

@@ -26,7 +26,6 @@ import (
 
 	"github.com/beego/beego/v2/server/web/pagination"
 	"github.com/casdoor/casdoor/conf"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/mcpself"
 	"github.com/casdoor/casdoor/object"
@@ -57,10 +56,6 @@ func (c *ApiController) ProxyServer() {
 	}
 	if util.IsStringsEmpty(owner, name) {
 		c.McpResponseError(1, -32600, "invalid server identifier", nil)
-		return
-	}
-	if err = edition.Require(edition.Commercial, edition.FeatureMcpGateway); err != nil {
-		c.McpResponseError(mcpReq.ID, -32600, err.Error(), nil)
 		return
 	}
 
@@ -665,10 +660,6 @@ func (c *ApiController) GetMyMcpServers() {
 	user := c.GetCurrentUser()
 	if user == nil || object.IsAppUser(user.GetId()) {
 		c.ResponseError(c.T("general:Please login first"))
-		return
-	}
-	if err := edition.Require(edition.Commercial, edition.FeatureMcpGateway); err != nil {
-		c.ResponseError(err.Error())
 		return
 	}
 

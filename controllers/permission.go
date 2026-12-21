@@ -163,17 +163,6 @@ func (c *ApiController) UpdatePermission() {
 		}
 	}
 
-	oldPermission, err := object.GetPermission(id)
-	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
-	if err = object.CheckPermissionEdition(&permission, oldPermission); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
 	c.Data["json"] = WrapActionResponse(object.UpdatePermission(id, &permission))
 	c.ServeJSON()
 }
@@ -193,19 +182,6 @@ func (c *ApiController) UpdatePermissions() {
 		return
 	}
 
-	for _, permission := range permissions {
-		oldPermission, err := object.GetPermission(permission.GetId())
-		if err != nil {
-			c.ResponseError(err.Error())
-			return
-		}
-
-		if err = object.CheckPermissionEdition(permission, oldPermission); err != nil {
-			c.ResponseError(err.Error())
-			return
-		}
-	}
-
 	c.Data["json"] = WrapActionResponse(object.UpdatePermissions(permissions))
 	c.ServeJSON()
 }
@@ -221,11 +197,6 @@ func (c *ApiController) AddPermission() {
 	var permission object.Permission
 	err := json.Unmarshal(c.Ctx.Input.RequestBody, &permission)
 	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
-	if err = object.CheckPermissionEdition(&permission, nil); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}

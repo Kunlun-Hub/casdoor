@@ -26,7 +26,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee/hsm"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -41,9 +40,6 @@ func getCertSigner(cert *object.Cert) (*hsm.Signer, error) {
 
 // getCertSignerEx looks the key up in the HSM again when reload is set
 func getCertSignerEx(cert *object.Cert, reload bool) (*hsm.Signer, error) {
-	if err := edition.Require(edition.Enterprise, edition.FeatureHsm); err != nil {
-		return nil, err
-	}
 	getSigner := hsm.GetSigner
 	if reload {
 		getSigner = hsm.ReloadSigner
@@ -140,9 +136,6 @@ func getCertificatePublicKey(certificate string) (crypto.PublicKey, error) {
 // populateHsmContent checks the HSM key of a cert being saved and creates its certificate when there is none; the
 // private key field stays empty
 func populateHsmContent(p *object.Cert) error {
-	if err := edition.Require(edition.Enterprise, edition.FeatureHsm); err != nil {
-		return err
-	}
 	if p.Type != "x509" {
 		return fmt.Errorf("only the x509 certs that sign tokens can keep the private key in the HSM, the cert: %s is %s", p.GetId(), p.Type)
 	}

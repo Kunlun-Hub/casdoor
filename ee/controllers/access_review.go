@@ -12,7 +12,6 @@ import (
 
 	"github.com/beego/beego/v2/server/web/pagination"
 	"github.com/casdoor/casdoor/controllers"
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/object"
 	"github.com/casdoor/casdoor/util"
@@ -24,13 +23,9 @@ func (c *ApiController) isAdminOfOwner(owner string) bool {
 	return owner != "" && user != nil && (user.IsGlobalAdmin() || (user.IsAdmin && user.Owner == owner))
 }
 
-// requireAccessReview checks the license and that the current user administers the organization of the campaign in
-// the query parameter "id", then returns the campaign
+// requireAccessReview checks that the current user administers the organization of the campaign in the query
+// parameter "id", then returns the campaign
 func (c *ApiController) requireAccessReview() (*ee.AccessReview, bool) {
-	if err := edition.Require(edition.Enterprise, edition.FeatureAccessReview); err != nil {
-		c.ResponseError(err.Error())
-		return nil, false
-	}
 	id := c.Ctx.Input.Query("id")
 	owner, _, err := util.GetOwnerAndNameFromIdWithError(id)
 	if err != nil {
@@ -69,7 +64,7 @@ func (c *ApiController) currentUserName() string {
 // @Success 200 {array} ee.AccessReview The Response object
 // @router /get-access-reviews [get]
 func (c *ApiController) GetAccessReviews() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureAccessReview)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -119,10 +114,6 @@ func (c *ApiController) GetAccessReview() {
 // @Success 200 {object} controllers.Response The Response object
 // @router /add-access-review [post]
 func (c *ApiController) AddAccessReview() {
-	if err := edition.Require(edition.Enterprise, edition.FeatureAccessReview); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
 	var review ee.AccessReview
 	err := json.Unmarshal(c.Ctx.Input.RequestBody, &review)
 	if err != nil {
@@ -168,10 +159,6 @@ func (c *ApiController) UpdateAccessReview() {
 // @Success 200 {object} controllers.Response The Response object
 // @router /delete-access-review [post]
 func (c *ApiController) DeleteAccessReview() {
-	if err := edition.Require(edition.Enterprise, edition.FeatureAccessReview); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
 	var review ee.AccessReview
 	err := json.Unmarshal(c.Ctx.Input.RequestBody, &review)
 	if err != nil {
@@ -278,7 +265,7 @@ func (c *ApiController) RemindAccessReview() {
 // @Success 200 {array} ee.AccessReviewItem The Response object
 // @router /get-access-review-items [get]
 func (c *ApiController) GetAccessReviewItems() {
-	owner, ok := c.requireEnterpriseAdmin(edition.FeatureAccessReview)
+	owner, ok := c.requireOrganizationAdmin()
 	if !ok {
 		return
 	}
@@ -341,10 +328,6 @@ func (c *ApiController) ExportAccessReview() {
 // @Success 200 {array} ee.AccessReviewItem The Response object
 // @router /get-my-access-review-items [get]
 func (c *ApiController) GetMyAccessReviewItems() {
-	if err := edition.Require(edition.Enterprise, edition.FeatureAccessReview); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
 	user, ok := c.RequireSignedInUser()
 	if !ok {
 		return
@@ -365,10 +348,6 @@ func (c *ApiController) GetMyAccessReviewItems() {
 // @Success 200 {object} controllers.Response The Response object
 // @router /decide-access-review-items [post]
 func (c *ApiController) DecideAccessReviewItems() {
-	if err := edition.Require(edition.Enterprise, edition.FeatureAccessReview); err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
 	user, ok := c.RequireSignedInUser()
 	if !ok {
 		return

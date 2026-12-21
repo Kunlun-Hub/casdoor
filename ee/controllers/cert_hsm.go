@@ -9,7 +9,6 @@ package controllers
 import (
 	"encoding/json"
 
-	"github.com/casdoor/casdoor/edition"
 	"github.com/casdoor/casdoor/ee"
 	"github.com/casdoor/casdoor/ee/hsm"
 	"github.com/casdoor/casdoor/object"
@@ -30,10 +29,6 @@ func (c *ApiController) GetHsmStatus() {
 
 	status := hsm.GetStatus(false)
 	if c.Ctx.Input.Query("connect") == "true" && status.Configured {
-		if err := edition.Require(edition.Enterprise, edition.FeatureHsm); err != nil {
-			c.ResponseError(err.Error())
-			return
-		}
 		status = hsm.GetStatus(true)
 	}
 	c.ResponseOk(status)
@@ -54,11 +49,6 @@ func (c *ApiController) GenerateHsmCert() {
 	var cert object.Cert
 	err := json.Unmarshal(c.Ctx.Input.RequestBody, &cert)
 	if err != nil {
-		c.ResponseError(err.Error())
-		return
-	}
-
-	if err = object.CheckCertEdition(&cert); err != nil {
 		c.ResponseError(err.Error())
 		return
 	}

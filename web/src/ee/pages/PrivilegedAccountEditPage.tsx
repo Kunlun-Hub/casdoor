@@ -11,7 +11,6 @@ import {useParams} from "react-router-dom";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {SimpleEditPage, type EditField} from "@/components/crud/SimpleEditPage";
-import {EditionNotice} from "@/components/common/EditionNotice";
 import {useAccount} from "@/hooks/use-account";
 import {useOrganizationOptions, useRoleNameOptions, useUserNameOptions} from "@/hooks/use-options";
 import * as PrivilegedAccountBackend from "@/ee/backend/PrivilegedAccountBackend";
@@ -138,7 +137,6 @@ export default function PrivilegedAccountEditPage() {
 
   return (
     <div className="space-y-2">
-      <EditionNotice edition="Enterprise" message={i18next.t("pam:Privileged account management needs the enterprise edition")} />
       <SimpleEditPage
         titleKey="pam:Edit Privileged Account"
         backTo="/privileged-accounts"

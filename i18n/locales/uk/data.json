@@ -148,33 +148,7 @@
     "unsupported password type: %s": "непідтримуваний тип пароля: %s"
   },
   "edition": {
-    "Access reviews": "Перегляди доступу",
-    "Account governance": "Керування обліковими записами",
-    "Attribute-based access control (ABAC)": "Керування доступом на основі атрибутів (ABAC)",
-    "CEF and LEEF audit log formats": "Формати журналів аудиту CEF і LEEF",
-    "Chinese SM cryptographic algorithms": "Китайські криптоалгоритми (SM2, SM3, SM4)",
-    "Exclusive sign-in": "Ексклюзивний вхід",
-    "Form autofill": "Автозаповнення форм",
-    "Hardware OTP token import": "Імпорт апаратних OTP-токенів",
-    "Hardware security module": "Апаратний модуль безпеки",
-    "ID-JAG": "ID-JAG",
-    "Identity provider plugins": "Плагіни постачальників ідентичності",
-    "Keycloak syncer": "Синхронізатор Keycloak",
-    "MCP gateway": "Шлюз MCP",
-    "MCP management tools": "Інструменти керування MCP",
-    "MLPS compliance checklist": "Контрольний список відповідності MLPS",
-    "Mobile one-click login": "Вхід в один дотик за номером телефону",
-    "OpenTelemetry tracing": "Трасування OpenTelemetry",
-    "Paid integrations": "Платні інтеграції",
-    "Post-quantum key migration": "Post-quantum key migration",
-    "Privileged account management": "Керування привілейованими обліковими записами",
-    "Provisioning to legacy databases": "Надання облікових записів у бази старих систем",
-    "Push notification MFA": "MFA через push-сповіщення",
-    "Rollback of agent changes": "Відкат змін агентів",
-    "SCIM provisioning": "Надання облікових записів через SCIM",
-    "Security dashboard and reports": "Панель безпеки та звіти",
-    "Signing key rotation": "Ротація ключа підпису",
-    "Trusted organizations": "Довірені організації"
+    "Paid integrations": "Платні інтеграції"
   },
   "enforcer": {
     "the adapter: %s is not found": "адаптер: %s не знайдено"
