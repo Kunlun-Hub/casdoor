@@ -642,7 +642,7 @@ export default function UserEditPage({self}: {self?: boolean} = {}) {
         <SearchableSelect
           value={user.gender ?? ""}
           onChange={(v) => updateField("gender", v)}
-          options={GENDERS.map((item) => ({value: item, label: item}))}
+          options={GENDERS.map((item) => ({value: item, label: i18next.t(`user:${item}`)}))}
         />
       </AccountItemRow>
     ),
