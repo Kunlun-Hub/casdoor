@@ -59,7 +59,7 @@ export default function PermissionEditPage() {
     if (!organizationName) {
       return;
     }
-    ModelBackend.getModels(organizationName, 1, 1000).then((res: any) => {
+    ModelBackend.getModels(organizationName, 1, 1000, "", "", "", "", true).then((res: any) => {
       if (res.status === "ok") {
         setModels(res.data ?? []);
       }

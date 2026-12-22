@@ -37,9 +37,38 @@ func (c *ApiController) GetModels() {
 	value := c.Ctx.Input.Query("value")
 	sortField := c.Ctx.Input.Query("sortField")
 	sortOrder := c.Ctx.Input.Query("sortOrder")
+	includeBuiltIn := c.Ctx.Input.Query("includeBuiltIn") == "true"
+	appendBuiltIn := func(models []*object.Model) ([]*object.Model, int, error) {
+		if !includeBuiltIn || owner == "" || owner == "built-in" {
+			return models, 0, nil
+		}
+		builtInModels, err := object.GetModels("built-in")
+		if err != nil {
+			return models, 0, err
+		}
+		seen := make(map[string]bool, len(models))
+		for _, model := range models {
+			seen[model.GetId()] = true
+		}
+		added := 0
+		for _, model := range builtInModels {
+			if !seen[model.GetId()] {
+				models = append(models, model)
+				seen[model.GetId()] = true
+				added++
+			}
+		}
+		return models, added, nil
+	}
 
 	if limit == "" || page == "" {
 		models, err := object.GetModels(owner)
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+
+		models, _, err = appendBuiltIn(models)
 		if err != nil {
 			c.ResponseError(err.Error())
 			return
@@ -61,7 +90,13 @@ func (c *ApiController) GetModels() {
 			return
 		}
 
-		c.ResponseOk(models, paginator.Nums())
+		models, added, err := appendBuiltIn(models)
+		if err != nil {
+			c.ResponseError(err.Error())
+			return
+		}
+
+		c.ResponseOk(models, paginator.Nums()+int64(added))
 	}
 }
 
