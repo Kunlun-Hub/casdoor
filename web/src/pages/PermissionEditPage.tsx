@@ -262,8 +262,10 @@ export default function PermissionEditPage() {
             Setting.showMessage("error", i18next.t("permission:Choose the users, groups, roles or agents that the permission is for"));
             return null;
           }
-        } else if ((permission.users?.length ?? 0) === 0 && (permission.roles?.length ?? 0) === 0) {
-          Setting.showMessage("error", i18next.t("general:The users and roles cannot be empty at the same time"));
+        } else if (
+          ["users", "groups", "roles"].every((key) => (permission[key]?.length ?? 0) === 0)
+        ) {
+          Setting.showMessage("error", i18next.t("permission:Choose the users, groups, roles or agents that the permission is for"));
           return null;
         }
         if ((permission.resources?.length ?? 0) === 0) {
